@@ -59,6 +59,7 @@
       --paper: #FFFFFF;
       --mark: rgba(255,197,61,0.9);
       --cta-bg: #3550DC;
+      --tone: #EDF0FF;
       --sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
       color-scheme: light;
@@ -67,20 +68,20 @@
       :root:not([data-theme="light"]) {
         --bg: #13152B; --bg-2: #1A1D38; --surface: #1F2342; --ink: #F2EFE6; --ink-2: #C5C6D8; --muted: #9A9CB5;
         --line: rgba(242,239,230,0.12); --line-2: rgba(242,239,230,0.22);
-        --pri: #8C9EFF; --pri-ink: #13152B; --tint: #2B3270; --paper: #252A4D; --mark: rgba(255,197,61,0.38); --cta-bg: #2B3270;
+        --pri: #8C9EFF; --pri-ink: #13152B; --tint: #2B3270; --paper: #252A4D; --mark: rgba(255,197,61,0.38); --cta-bg: #2B3270; --tone: #191D40;
         color-scheme: dark;
       }
     }
     :root[data-theme="dark"] {
       --bg: #13152B; --bg-2: #1A1D38; --surface: #1F2342; --ink: #F2EFE6; --ink-2: #C5C6D8; --muted: #9A9CB5;
       --line: rgba(242,239,230,0.12); --line-2: rgba(242,239,230,0.22);
-      --pri: #8C9EFF; --pri-ink: #13152B; --tint: #2B3270; --paper: #252A4D; --mark: rgba(255,197,61,0.38); --cta-bg: #2B3270;
+      --pri: #8C9EFF; --pri-ink: #13152B; --tint: #2B3270; --paper: #252A4D; --mark: rgba(255,197,61,0.38); --cta-bg: #2B3270; --tone: #191D40;
       color-scheme: dark;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; scroll-padding-top: 84px; }
-    body { font-family: var(--sans); background: var(--bg); color: var(--ink); font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: hidden; transition: background-color .3s, color .3s; }
+    body { font-family: var(--sans); background: var(--bg); color: var(--ink); font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
     ::selection { background: var(--acc); color: var(--dark); }
     a { color: inherit; }
     img { max-width: 100%; display: block; }
@@ -107,12 +108,10 @@
     .tile { position: relative; background: var(--paper); border: 2.5px solid var(--ink); border-radius: 16px; box-shadow: 6px 6px 0 var(--ink); transform: rotate(var(--r, 0deg)); transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
     .tile:hover { transform: rotate(0deg) translate(-3px, -3px); box-shadow: 9px 9px 0 var(--ink); }
     .win-bar { display: flex; align-items: center; gap: 5px; padding: 8px 12px; border-bottom: 2.5px solid var(--ink); font-size: 11px; font-weight: 700; letter-spacing: .02em; color: var(--ink); white-space: nowrap; }
-    .win-bar i { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--ink); }
+    .win-bar i { flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--ink); }
     .win-bar i:nth-child(1) { background: var(--acc); } .win-bar i:nth-child(2) { background: var(--tint); }
     .win-bar span { margin-left: 6px; }
     .win .ill { padding: 6px 10px 10px; }
-    .phone { border-radius: 24px; padding: 0; }
-    .tile-label { position: absolute; left: 50%; bottom: -14px; translate: -50% 0; font-size: 11px; font-weight: 800; padding: 3px 11px; border-radius: 100px; background: var(--acc); color: var(--dark); border: 2px solid var(--ink); white-space: nowrap; }
 
     /* ---------- Nav ---------- */
     .navbar { position: fixed; inset: 0 0 auto 0; z-index: 100; padding: 20px 0; border-bottom: 1px solid transparent; transition: padding .3s var(--ease), background-color .3s, border-color .3s; }
@@ -146,106 +145,125 @@
     .dot { width: 8px; height: 8px; border-radius: 50%; background: #22B573; box-shadow: 0 0 0 3px rgba(34,181,115,.2); }
 
     .section-head { margin-bottom: 56px; max-width: 720px; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
-    .eyebrow b { display: grid; place-items: center; min-width: 32px; height: 32px; padding: 0 8px; border-radius: 9px; background: var(--tint); color: var(--ink); border: 2px solid var(--ink); font-size: 12.5px; letter-spacing: 0; }
     .section-title { font-size: clamp(2.3rem, 5.4vw, 3.8rem); }
     .section-desc { margin-top: 16px; font-size: 1.12rem; color: var(--muted); max-width: 560px; }
 
-    /* ---------- Hero: digital desk ---------- */
-    .hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 130px 0 80px; overflow: hidden; }
-    .hero::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(var(--line-2) 1.2px, transparent 1.6px); background-size: 26px 26px; -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 30%, transparent 85%); mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 30%, transparent 85%); pointer-events: none; }
-    .hero-center { position: relative; z-index: 2; max-width: 700px; text-align: center; }
-    .hero-hi { display: inline-flex; align-items: center; gap: 10px; padding: 6px 16px 6px 6px; border: 2px solid var(--ink); border-radius: 100px; background: var(--paper); font-size: 14px; font-weight: 700; margin-bottom: 26px; }
-    .hero-hi .avatar { width: 30px; height: 30px; border-radius: 50%; background: var(--acc); color: var(--dark); border: 2px solid var(--ink); display: grid; place-items: center; font-size: 13px; font-weight: 800; }
-    .hero-hi .sep { width: 1px; height: 16px; background: var(--line-2); }
-    .hero-hi .avail { display: inline-flex; align-items: center; gap: 7px; color: var(--ink-2); font-weight: 600; }
-    .hero-title { font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.04; letter-spacing: -0.04em; margin-bottom: 22px; }
-    .hero-title .hl { color: var(--pri); }
-    .hero-roles { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
-    .hero-sub { font-size: 1.15rem; color: var(--ink-2); max-width: 480px; margin: 0 auto; }
-    .hero-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 30px; }
+    /* ---------- Scroll stage: one phone travels from the hero to the contact section ---------- */
+    .js body { transition: none; }
+    main { display: block; position: relative; z-index: 2; pointer-events: none; }
+    main .container > * { pointer-events: auto; }
+    .flood { position: fixed; inset: 0; z-index: 0; background: var(--cta-bg); clip-path: circle(0 at 50% 50%); pointer-events: none; }
+    .stage { position: relative; height: 560px; --px: 50%; pointer-events: none; }
+    .phone { position: absolute; left: 50%; top: 50%; width: 248px; height: 506px; margin: -253px 0 0 -124px; padding: 9px; background: var(--paper); border: 3px solid var(--ink); border-radius: 38px; box-shadow: 10px 10px 0 var(--ink); pointer-events: auto; }
+    .phone::before { content: ''; position: absolute; z-index: 2; left: 50%; top: 17px; width: 58px; height: 8px; margin-left: -29px; border-radius: 8px; background: var(--ink); }
+    .glass { position: relative; height: 100%; overflow: hidden; overflow: clip; border-radius: 27px; border: 2.5px solid var(--ink); background: var(--bg); }
+    .feed { height: 600%; will-change: transform; }
+    .screen { height: calc(100% / 6); padding: 34px 14px 14px; display: flex; flex-direction: column; overflow: hidden; overflow: clip; position: relative; }
+    .s-post { padding: 24px 0 0; } .s-post .ill { height: 100%; width: 100%; }
+    .s-profile { background: var(--tint); align-items: center; text-align: center; gap: 12px; }
+    .s-profile img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border: 2.5px solid var(--ink); border-radius: 18px; }
+    .s-profile strong { font-size: 1.35rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+    .s-profile p { font-size: 13px; line-height: 1.4; font-weight: 600; color: var(--ink-2); }
+    .mini-feed { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; flex: 1; }
+    .mini-feed i { border: 2px solid var(--ink); border-radius: 8px; background: var(--paper); }
+    .mini-feed i:nth-child(3n+1) { background: var(--pri); } .mini-feed i:nth-child(4n+2) { background: var(--acc); }
+    .s-tools { display: grid; grid-template-columns: repeat(3, 1fr); align-content: center; gap: 20px 8px; }
+    .app { display: grid; justify-items: center; gap: 6px; font-size: 10.5px; line-height: 1.2; font-weight: 700; text-align: center; }
+    .app b { width: 54px; height: 54px; display: grid; place-items: center; border: 2.5px solid var(--ink); border-radius: 14px; background: var(--paper); font-size: 19px; font-weight: 800; }
+    .app:nth-child(4n+1) b { background: var(--pri); color: var(--pri-ink); } .app:nth-child(4n+2) b { background: var(--acc); color: var(--dark); } .app:nth-child(4n+3) b { background: var(--tint); }
+    .s-cases, .s-services { padding: 0; }
+    .reel { height: 100%; transition: transform .6s var(--ease); }
+    .reel > div { height: 100%; padding: 46px 16px 16px; display: flex; flex-direction: column; gap: 4px; overflow: hidden; }
+    .s-cases .reel > div:nth-child(3n+1) { background: var(--pri); color: var(--pri-ink); } .s-cases .reel > div:nth-child(3n+2) { background: var(--acc); color: var(--dark); } .s-cases .reel > div:nth-child(3n) { background: var(--tint); color: var(--ink); }
+    .reel .num { font-size: 3.6rem; font-weight: 800; letter-spacing: -.05em; line-height: 1; }
+    .reel .what { font-size: 14px; font-weight: 700; line-height: 1.3; }
+    .reel .who { margin-top: auto; font-size: 1.25rem; font-weight: 800; line-height: 1.15; letter-spacing: -.02em; }
+    .reel img { width: 100%; max-height: 56%; object-fit: cover; object-position: top; margin-top: 14px; border: 2.5px solid var(--ink); border-radius: 14px; }
+    .s-services .reel > div { justify-content: center; gap: 22px; background: var(--bg-2); text-align: center; }
+    .s-services .reel .ill { height: auto; width: 100%; } .s-services .who { margin: 0; }
+    .s-chat { overflow-y: auto; background: var(--bg-2); gap: 10px; padding-top: 38px; }
+    .chat-note { font-size: 11.5px; line-height: 1.4; font-weight: 600; color: var(--ink-2); text-align: center; }
+    .chat-log { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 9px; }
+    .bubble { max-width: 94%; padding: 9px 13px; border: 2px solid var(--dark); border-radius: 16px; font-size: 13px; line-height: 1.45; font-weight: 600; color: var(--dark); }
+    .bubble.in { background: #FFFFFF; border-bottom-left-radius: 4px; }
+    .bubble.out { background: var(--acc); border-bottom-right-radius: 4px; align-self: flex-end; }
+    .bubble a { display: inline-block; padding: 6px 0; font-weight: 800; text-underline-offset: 3px; }
+    .typing { display: inline-flex; gap: 4px; padding: 13px 15px; }
+    .typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--dark); opacity: .35; animation: typing 1.2s infinite; }
+    .typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+    @keyframes typing { 30% { opacity: 1; translate: 0 -3px; } }
+    .chat-opts { display: grid; gap: 7px; width: 100%; margin-top: auto; }
+    .chat-opts button { min-height: 44px; padding: 8px 14px; font: 700 13.5px var(--sans); color: var(--pri-ink); background: var(--pri); border: 2px solid var(--ink); border-radius: 12px; cursor: pointer; transition: transform .2s var(--ease); }
+    .chat-opts button:hover { transform: translateY(-2px); }
+    .chat-opts button:focus-visible, .bubble a:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
 
-    .desk { position: absolute; z-index: 1; top: 96px; bottom: 24px; left: 0; right: 0; max-width: 1380px; margin: 0 auto; pointer-events: none; }
+    /* Desk objects, placed around the phone */
+    .desk { position: absolute; inset: 0; pointer-events: none; }
     .desk > * { position: absolute; pointer-events: auto; }
-    .t-ads  { top: 6%;  left: 2%;  width: 236px; --r: -4deg; }
-    .t-ig   { top: 40%; left: 13%; width: 124px; --r: 5deg; }
-    .t-ana  { bottom: 4%; left: 1%; width: 214px; --r: 3deg; }
-    .t-vid  { top: 4%;  right: 9%; width: 124px; --r: 6deg; }
-    .t-chat { top: 44%; right: 1%; width: 222px; --r: -3deg; }
-    .t-cal  { bottom: 3%; right: 12%; width: 158px; --r: 4deg; }
-    .sticker { display: grid; place-items: center; border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); transform: rotate(var(--r, 0deg)); transition: transform .35s var(--ease); }
-    .sticker:hover { transform: rotate(0deg) scale(1.08); }
-    .s-like { top: 3%; left: 21%; --r: -8deg; display: inline-flex; gap: 6px; padding: 7px 14px 7px 10px; border-radius: 100px; background: var(--acc); color: var(--dark); font-weight: 800; font-size: 15px; }
+    .t-ads  { top: 2%; left: calc(var(--px) - 182px); width: 150px; --r: -5deg; }
+    .t-chat { top: 13%; left: calc(var(--px) + 60px); width: 150px; --r: 5deg; }
+    .t-ana  { bottom: 8%; left: calc(var(--px) - 186px); width: 144px; --r: 4deg; }
+    .t-cal  { bottom: 1%; left: calc(var(--px) + 62px); width: 118px; --r: -5deg; }
+    .sticker { display: grid; place-items: center; border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); transform: rotate(var(--r, 0deg)); }
+    .s-like { top: 46%; left: calc(var(--px) - 168px); --r: -8deg; display: inline-flex; gap: 6px; padding: 7px 14px 7px 10px; border-radius: 100px; background: var(--acc); color: var(--dark); font-weight: 800; font-size: 15px; }
     .s-like svg { width: 18px; height: 18px; fill: #E5484D; stroke: var(--dark); stroke-width: 1.8; }
-    .s-mega { top: 28%; right: 21%; width: 62px; height: 62px; border-radius: 50%; background: var(--pri); color: var(--pri-ink); --r: 10deg; }
-    .s-mega .icon { width: 28px; height: 28px; }
-    .s-hash { bottom: 26%; left: 21%; width: 52px; height: 52px; border-radius: 14px; background: var(--tint); color: var(--pri); font-size: 28px; font-weight: 800; --r: -10deg; }
-    .s-mail { bottom: 30%; right: 22%; width: 54px; height: 54px; border-radius: 50%; background: var(--paper); color: var(--ink); --r: 6deg; }
-    .s-mail .icon { width: 24px; height: 24px; }
+    .s-mega { top: 55%; left: calc(var(--px) + 106px); width: 58px; height: 58px; border-radius: 50%; background: var(--pri); color: var(--pri-ink); --r: 10deg; }
+    .s-mega .icon { width: 26px; height: 26px; }
 
-    /* Load-in: animate opacity + the separate `translate` property so hover transforms stay free */
+    /* ---------- Hero ---------- */
+    .hero { padding: 120px 0 40px; }
+    .hero-intro { font-size: 1.1rem; font-weight: 600; color: var(--ink-2); margin-bottom: 18px; }
+    .hero-title { font-size: clamp(2.9rem, 13.2vw, 4.6rem); line-height: 1; letter-spacing: -0.05em; margin-bottom: 24px; }
+    .hero-title .hl { color: var(--pri); }
+    .hero-sub { font-size: 1.15rem; color: var(--ink-2); max-width: 440px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
     .intro { animation: fadeUp .8s var(--ease) both; animation-delay: var(--d, 0s); }
-    .intro-1 { --d: .05s; } .intro-2 { --d: .15s; } .intro-3 { --d: .25s; } .intro-4 { --d: .35s; } .intro-5 { --d: .45s; }
+    .intro-1 { --d: .05s; } .intro-3 { --d: .3s; } .intro-4 { --d: .4s; } .intro-5 { --d: .5s; }
     .pop { animation: pop .7s var(--ease) both; animation-delay: var(--d, .4s); }
     @keyframes fadeUp { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
-    @keyframes pop { from { opacity: 0; translate: 0 26px; scale: .92; } to { opacity: 1; translate: 0 0; scale: 1; } }
+    @keyframes pop { from { opacity: 0; scale: .5; } to { opacity: 1; scale: 1; } }
 
-    /* ---------- Scroll reveal (opacity + transform only, GPU-cheap) ---------- */
-    .js .reveal { opacity: 0; translate: 0 22px; transition: opacity .7s var(--ease), translate .7s var(--ease); }
+    /* ---------- Reveal: tied to the scroll position where supported, one-shot elsewhere ---------- */
+    .js .reveal { opacity: 0; translate: 0 40px; transition: opacity .7s var(--ease), translate .7s var(--ease); }
     .js .reveal.visible { opacity: 1; translate: 0 0; }
+    @supports (animation-timeline: view()) {
+      .flow { animation: flowIn linear both; animation-timeline: view(); animation-range: entry 0% cover 28%; }
+      .section-title.flow { animation-name: titleIn; animation-range: entry 0% cover 34%; }
+    }
+    @keyframes flowIn { from { opacity: 0; translate: 0 70px; } to { opacity: 1; translate: 0 0; } }
+    @keyframes titleIn { from { opacity: 0; translate: 0 90px; letter-spacing: .02em; } to { opacity: 1; translate: 0 0; } }
 
     /* ---------- About ---------- */
-    #about { background: var(--bg-2); }
-    .about-grid { display: grid; grid-template-columns: 1fr 340px; gap: 72px; align-items: start; }
-    .about-text p { font-size: 1.22rem; line-height: 1.65; color: var(--ink-2); margin-bottom: 22px; }
-    .about-text strong { font-weight: 700; color: var(--ink); background: linear-gradient(transparent 60%, var(--mark) 60%); }
-    .profile { padding: 14px; }
-    .photo-frame { position: relative; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: var(--tint); border: 2px solid var(--ink); }
-    .photo-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
-    .profile:hover .photo-frame img { transform: scale(1.04); }
-    .photo-fallback { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; font-weight: 700; color: var(--muted); }
-    .photo-caption { padding: 14px 4px 4px; }
-    .photo-caption strong { display: flex; align-items: center; gap: 6px; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
-    .verified { width: 18px; height: 18px; fill: var(--pri); }
-    .photo-caption span { display: block; font-size: 13.5px; font-weight: 600; color: var(--muted); }
-    .profile-row { display: flex; gap: 8px; margin-top: 12px; }
-    .profile-row a { flex: 1; text-align: center; font-size: 13px; font-weight: 800; padding: 8px 10px; border-radius: 10px; border: 2px solid var(--ink); text-decoration: none; transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
-    .profile-row a:first-child { background: var(--pri); color: var(--pri-ink); }
-    .profile-row a:hover { transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--ink); }
-    .about-focus { margin-top: 36px; }
-    .label { display: block; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+    .section-head { margin-bottom: 40px; }
+    .about-text p { font-size: clamp(1.3rem, 2.3vw, 1.75rem); line-height: 1.45; letter-spacing: -.015em; font-weight: 600; color: var(--ink); margin-bottom: 26px; }
+    .about-text strong { font-weight: 800; background: linear-gradient(transparent 60%, var(--mark) 60%); }
+    .me { display: block; width: 190px; height: auto; aspect-ratio: 1; object-fit: cover; border: 2.5px solid var(--ink); border-radius: 22px; box-shadow: 7px 7px 0 var(--ink); margin-bottom: 34px; }
+    .about-focus { margin-top: 44px; }
+    .label { display: block; font-size: 13px; font-weight: 800; color: var(--muted); margin-bottom: 12px; }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-    .chip { font-size: 14px; font-weight: 600; padding: 7px 14px; border: 2px solid var(--line-2); border-radius: 100px; color: var(--ink-2); background: var(--surface); transition: border-color .2s, color .2s, transform .2s var(--ease); }
-    .chip:hover { border-color: var(--ink); color: var(--ink); transform: translateY(-2px); }
-    .stats-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 80px; }
-    .stat { display: flex; align-items: center; gap: 18px; padding: 24px; border: 2px solid var(--ink); border-radius: 18px; background: var(--surface); transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
-    .stat:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--ink); }
-    .stat-ico { width: 52px; height: 52px; flex-shrink: 0; border-radius: 14px; border: 2px solid var(--ink); display: grid; place-items: center; color: var(--ink); }
-    .stat:nth-child(1) .stat-ico { background: var(--tint); } .stat:nth-child(2) .stat-ico { background: var(--acc); color: var(--dark); } .stat:nth-child(3) .stat-ico { background: var(--pri); color: var(--pri-ink); }
-    .stat-ico .icon { width: 24px; height: 24px; }
-    .stat-num { font-size: clamp(2rem, 4vw, 2.6rem); font-weight: 800; line-height: 1; letter-spacing: -0.04em; margin-bottom: 4px; }
-    .stat-label { font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+    .chip { font-size: 14px; font-weight: 600; padding: 6px 13px; border: 1.5px solid var(--line-2); border-radius: 10px; color: var(--ink-2); background: var(--surface); }
+    .stats-strip { display: flex; flex-wrap: wrap; gap: 28px 52px; margin-top: 56px; }
+    .stat-num { font-size: clamp(2.6rem, 5vw, 3.8rem); font-weight: 800; line-height: 1; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+    .stat-label { font-size: 14px; font-weight: 600; color: var(--muted); margin-top: 6px; }
 
-    /* ---------- Skills ---------- */
-    .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    .skill-group { padding: 28px; border: 2px solid var(--line-2); border-radius: 18px; background: var(--surface); transition: border-color .3s, transform .3s var(--ease), box-shadow .3s var(--ease); }
-    .skill-group:hover { border-color: var(--ink); transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--ink); }
-    .skill-ico { width: 48px; height: 48px; border-radius: 13px; border: 2px solid var(--ink); background: var(--tint); color: var(--ink); display: grid; place-items: center; margin-bottom: 18px; transition: background-color .25s; }
-    .skill-group:hover .skill-ico { background: var(--acc); color: var(--dark); }
-    .skill-ico .icon { width: 22px; height: 22px; }
-    .skill-group h3 { font-size: 1.45rem; margin-bottom: 14px; }
+    /* ---------- Skills and services: open rows, the active one is mirrored on the phone ---------- */
+    .row { padding: 34px 0; border-top: 2px solid var(--line-2); }
+    .row:last-child { border-bottom: 2px solid var(--line-2); }
+    .row h3 { font-size: clamp(1.7rem, 3.4vw, 2.7rem); letter-spacing: -.04em; margin-bottom: 14px; transition: color .35s, translate .5s var(--ease); }
+    .row.active h3 { color: var(--pri); translate: 12px 0; }
+    .row p { font-size: 1.08rem; color: var(--ink-2); max-width: 560px; }
+    .service-art { width: 150px; margin-bottom: 20px; }
 
     /* ---------- Case studies ---------- */
-    #work { background: var(--bg-2); }
     .cases { display: flex; flex-direction: column; gap: 16px; }
     .case { border: 2px solid var(--line-2); border-radius: 18px; background: var(--surface); transition: border-color .3s, box-shadow .3s var(--ease); }
-    .case:hover, .case[open] { border-color: var(--ink); }
-    .case[open] { box-shadow: 6px 6px 0 var(--ink); }
+    .case:hover, .case[open]:not(.closing) { border-color: var(--ink); }
+    .case[open]:not(.closing) { box-shadow: 6px 6px 0 var(--ink); }
     .case summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 52px 1fr auto 44px; gap: 22px; align-items: center; padding: 26px 30px; }
     .case summary::-webkit-details-marker { display: none; }
     .case summary:focus-visible { outline: 3px solid var(--pri); outline-offset: 4px; border-radius: 16px; }
     .case-num { width: 48px; height: 48px; border-radius: 13px; border: 2px solid var(--ink); background: var(--bg-2); display: grid; place-items: center; font-weight: 800; font-size: 15px; transition: background-color .25s, color .25s; }
-    .case:hover .case-num, .case[open] .case-num { background: var(--acc); color: var(--dark); }
+    .case:hover .case-num, .case[open]:not(.closing) .case-num { background: var(--acc); color: var(--dark); }
     .case-title h3 { font-size: clamp(1.35rem, 2.6vw, 1.8rem); }
     .case-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 6px; font-size: 12.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
     .case-meta .case-tag { color: var(--pri); }
@@ -253,9 +271,9 @@
     .case-headline strong { display: block; font-size: 1.75rem; font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
     .case-headline span { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
     .case-toggle { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--ink); display: flex; align-items: center; justify-content: center; color: var(--ink); background: var(--paper); transition: transform .35s var(--ease), background-color .25s, color .25s; }
-    .case[open] .case-toggle { transform: rotate(45deg); background: var(--pri); color: var(--pri-ink); }
+    .case[open]:not(.closing) .case-toggle { transform: rotate(45deg); background: var(--pri); color: var(--pri-ink); }
     .case-body { padding: 0 30px 32px 104px; }
-    .case[open] .case-body { animation: fadeUp .5s var(--ease); }
+    .case[open]:not(.closing) .case-body { animation: fadeUp .5s var(--ease); }
     .case-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .case-block { background: var(--bg); padding: 22px 24px; border-radius: 14px; border: 1.5px solid var(--line); }
     .case-block .label { color: var(--pri); }
@@ -283,80 +301,114 @@
     .link .icon { width: 14px; height: 14px; }
     .link:hover { background: var(--acc); color: var(--dark); transform: translateY(-2px); }
 
-    /* ---------- Services ---------- */
-    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .service { padding: 32px 28px 36px; border: 2px solid var(--ink); border-radius: 20px; background: var(--surface); transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
-    .service:hover { transform: translate(-4px, -4px); box-shadow: 8px 8px 0 var(--ink); }
-    .service-art { height: 120px; margin-bottom: 26px; border-radius: 14px; background: var(--bg-2); border: 2px solid var(--ink); display: grid; place-items: center; overflow: hidden; }
-    .service-art .ill { width: auto; height: 92px; transition: transform .4s var(--ease); }
-    .service:hover .service-art .ill { transform: translateY(-4px) rotate(-3deg); }
-    .service h3 { font-size: 1.45rem; margin-bottom: 12px; }
-    .service p { font-size: 1rem; color: var(--muted); }
-
     /* ---------- CTA ---------- */
-    .cta { background: var(--cta-bg); color: #FFFFFF; position: relative; overflow: hidden; }
-    .cta-inner { display: grid; grid-template-columns: 1.1fr 1fr; gap: 60px; align-items: center; }
-    .cta-title { font-size: clamp(2.6rem, 6.4vw, 4.8rem); line-height: 1.02; letter-spacing: -0.045em; }
+    .cta { color: #FFFFFF; display: flex; flex-direction: column; }
+    .cta .container { width: 100%; }
+    .cta-title { font-size: clamp(3rem, 7vw, 6rem); line-height: .98; letter-spacing: -0.05em; margin-bottom: 26px; }
     .cta .mark { background: none; color: var(--acc); padding: 0; }
-    .cta-chat { display: flex; flex-direction: column; gap: 10px; margin-top: 34px; max-width: 360px; }
-    .bubble { width: fit-content; max-width: 100%; padding: 10px 16px; border: 2.5px solid var(--dark); border-radius: 18px; font-size: 14.5px; font-weight: 600; color: var(--dark); box-shadow: 4px 4px 0 var(--dark); }
-    .bubble.in { background: #FFFFFF; border-bottom-left-radius: 4px; }
-    .bubble.out { background: var(--acc); border-bottom-right-radius: 4px; align-self: flex-end; }
-    .typing { display: inline-flex; gap: 4px; padding: 14px 16px; }
-    .typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--dark); opacity: .35; animation: typing 1.2s infinite; }
-    .typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
-    @keyframes typing { 30% { opacity: 1; translate: 0 -3px; } }
-    .cta-desc { font-size: 1.15rem; color: rgba(255,255,255,.88); margin-bottom: 26px; }
+    .cta-desc { font-size: 1.15rem; color: rgba(255,255,255,.9); margin-bottom: 28px; max-width: 460px; }
     .cta-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
     .cta .btn { border-color: var(--dark); background: #FFFFFF; color: var(--dark); }
     .cta .btn:hover { box-shadow: 5px 5px 0 var(--dark); }
     .cta .btn-primary { background: var(--acc); }
-    .socials { display: flex; flex-wrap: wrap; gap: 20px; padding-top: 24px; border-top: 2px solid rgba(255,255,255,.25); }
-    .socials a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-size: 14px; font-weight: 600; color: rgba(255,255,255,.88); transition: color .2s; }
+    .socials { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+    .socials a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: none; font-size: 14.5px; font-weight: 600; color: rgba(255,255,255,.9); transition: color .2s; }
     .socials a:hover { color: var(--acc); }
     .socials .icon { width: 15px; height: 15px; }
-
-    footer { padding: 32px 0; }
+    .cta :focus-visible { outline: 3px solid var(--acc); outline-offset: 3px; }
+    .slot-end { height: 540px; position: relative; margin-top: 30px; }
+    footer { padding: 24px 0; }
     .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
-    .tagline { font-weight: 700; color: var(--ink-2); }
-    .tagline i { font-style: normal; color: var(--pri); }
-    .to-top { font-size: 13.5px; font-weight: 700; color: var(--muted); text-decoration: none; transition: color .2s; }
-    .to-top:hover { color: var(--pri); }
+    .tagline { font-weight: 700; }
+    .tagline i { font-style: normal; color: var(--acc); }
+    .to-top { font-size: 13.5px; font-weight: 700; color: rgba(255,255,255,.9); text-decoration: none; }
+    .to-top:hover { color: var(--acc); }
+
+    /* ---------- Motion ---------- */
+    .hero-title > span { display: inline-block; animation: rise .9s var(--ease) both; }
+    .hero-title > span:nth-of-type(2) { animation-delay: .1s; } .hero-title > span:nth-of-type(3) { animation-delay: .22s; }
+    .hero-title .mark { background-repeat: no-repeat; animation: rise .9s var(--ease) .1s both, sweep .7s var(--ease) .75s both; }
+    @keyframes rise { from { clip-path: inset(0 -5% 100% -5%); translate: 0 60%; } to { clip-path: inset(-10% -5% -25% -5%); translate: 0 0; } }
+    @keyframes sweep { from { background-size: 0 100%; } to { background-size: 100% 100%; } }
+    .hero-hint { margin-top: 26px; font-size: 13.5px; font-weight: 600; color: var(--muted); transition: opacity .4s; }
+    .hero-hint.done { animation: none; opacity: 0; }
+    .desk.live > * { transition: box-shadow .3s var(--ease); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+    .desk.moving > * { will-change: transform; }
+    .desk.live > .held { cursor: grabbing; z-index: 5; }
+    .desk.live > .tile.held { box-shadow: 16px 16px 0 var(--ink); }
+    .desk:has(.held) { z-index: 3; }
+    .ill rect, .ill circle, .ill path, .ill g { transform-box: fill-box; transform-origin: center; }
+    .ill .grow { transform-origin: bottom; }
+    .burst { position: absolute; left: 18%; top: 72%; width: 20px; height: 20px; pointer-events: none; fill: var(--pri); stroke: var(--ink); stroke-width: 2; }
+
+    .navbar.on-blue { background: var(--cta-bg); border-bottom-color: transparent; }
+    .navbar.on-blue .logo { color: #FFFFFF; }
+    @media (min-width: 761px) { .navbar.on-blue .nav-menu a { color: #FFFFFF; } }
+    .nav-menu { position: relative; }
+    .nav-ind { position: absolute; left: 0; bottom: -3px; width: 0; height: 4px; border-radius: 2px; background: var(--acc); opacity: 0; transition: transform .45s var(--ease), width .45s var(--ease), opacity .25s; pointer-events: none; }
+
+    .w { opacity: .22; transition: opacity .35s; }
+    .w.on { opacity: 1; }
+    .words strong { background-repeat: no-repeat; background-size: 0 100%; transition: background-size .9s var(--ease); }
+    .words strong.on { background-size: 100% 100%; }
+
+    .case.moving { overflow: hidden; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
 
     /* ---------- Responsive ---------- */
-    @media (max-width: 1240px) {
-      .hero { min-height: 0; padding: 130px 0 70px; }
-      .desk { position: relative; inset: auto; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 28px 26px; max-width: 760px; margin: 60px auto 0; padding: 0 20px; }
-      .desk > * { position: relative; inset: auto; }
-      .sticker { display: none; }
-      .t-ads, .t-chat, .t-ana { width: 220px; } .t-cal { width: 160px; }
-      .t-ig, .t-vid { width: 112px; }
+    @media (min-width: 1000px) {
+      .container { max-width: 1240px; }
+      html { scroll-padding-top: 0; }
+      section { min-height: 100vh; padding: 34vh 0 24vh; display: flex; align-items: center; }
+      section > .container { width: 100%; }
+      .side-r > .container { padding-right: 468px; }
+      .side-l > .container { padding-left: 468px; }
+      .hero { padding: 90px 0 40px; }
+      .hero-title { font-size: min(6vw, 11vh, 5.9rem); }
+      .hero-slot, .slot-end, .me, .service-art { display: none; }
+      .section-title { font-size: clamp(3rem, 6vw, 5.4rem); }
+      .stage { position: fixed; inset: 0; height: auto; z-index: 1; overflow: hidden; }
+      .stage.front { z-index: 3; }
+      .phone { --h: min(76vh, 640px); height: var(--h); width: calc(var(--h) * .49); left: 0; top: 0; margin: calc(var(--h) / -2) 0 0 calc(var(--h) * -.245); will-change: transform; }
+      .t-ads  { top: 13%; left: calc(var(--px) - 322px); width: 222px; }
+      .t-chat { top: 17%; left: calc(var(--px) + 118px); width: 216px; }
+      .t-ana  { bottom: 9%; left: calc(var(--px) - 300px); width: 210px; }
+      .t-cal  { bottom: 13%; left: calc(var(--px) + 128px); width: 158px; }
+      .s-like { top: 44%; left: calc(var(--px) - 218px); }
+      .s-mega { top: 51%; left: calc(var(--px) + 178px); width: 64px; height: 64px; }
+      .cta { padding: 0; align-items: stretch; min-height: 100vh; }
+      .cta-inner { margin-block: auto; padding-top: 90px; }
     }
-    @media (max-width: 960px) {
-      .about-grid { grid-template-columns: 1fr; gap: 44px; }
-      .about-side { max-width: 340px; }
-      .services-grid, .skills-grid { grid-template-columns: 1fr; }
-      .cta-inner { grid-template-columns: 1fr; gap: 36px; }
+    @media (min-width: 1000px) and (max-width: 1250px) {
+      .side-r > .container { padding-right: 380px; } .side-l > .container { padding-left: 380px; }
+      .t-ads { left: calc(var(--px) - 250px); width: 180px; } .t-ana { left: calc(var(--px) - 235px); width: 170px; }
+      .t-chat { left: calc(var(--px) + 40px); width: 170px; } .t-cal { left: calc(var(--px) + 50px); width: 130px; }
+      .s-like { left: calc(var(--px) - 190px); } .s-mega { left: calc(var(--px) + 100px); }
+      .case-grid { grid-template-columns: 1fr; }
+      .nav-menu { gap: 22px; }
+    }
+    @media (max-width: 999px) {
+      .hero { overflow: hidden; }
+      .hero-slot { margin-top: 44px; }
+      .row.active h3 { translate: none; }
+      .win-bar { font-size: 9.5px; padding: 6px 8px; gap: 3px; } .win-bar i { width: 6px; height: 6px; } .win-bar span { margin-left: 3px; }
+      .slot-end { height: 650px; } .slot-end .phone { width: 290px; height: 600px; margin: -300px 0 0 -145px; }
+      .cta { padding-bottom: 0; }
       .case-body { padding: 0 26px 28px; }
       .case-grid { grid-template-columns: 1fr; }
-      .stats-strip { grid-template-columns: 1fr; }
     }
     @media (max-width: 760px) {
       .container { padding: 0 20px; }
       section { padding: 84px 0; }
+      .cta { padding-bottom: 0; }
+      .hero { padding: 108px 0 30px; }
       .hamburger { display: inline-flex; z-index: 101; }
       .nav-inner { gap: 10px; }
-      .nav-menu { position: fixed; inset: 0 0 0 auto; width: 80%; max-width: 320px; height: 100vh; background: var(--bg-2); border-left: 2px solid var(--ink); flex-direction: column; align-items: flex-start; justify-content: center; gap: 26px; padding: 0 34px; transform: translateX(100%); transition: transform .35s var(--ease); }
-      .nav-open .nav-menu { transform: none; }
+      .nav-menu { position: fixed; inset: 0 0 0 auto; width: 80%; max-width: 320px; height: 100vh; background: var(--bg-2); border-left: 2px solid var(--ink); flex-direction: column; align-items: flex-start; justify-content: center; gap: 26px; padding: 0 34px; transform: translateX(100%); visibility: hidden; transition: transform .35s var(--ease), visibility .35s; }
+      .nav-open .nav-menu { transform: none; visibility: visible; }
+      .nav-ind { display: none; }
       .nav-menu a { font-size: 20px; font-weight: 700; }
-      .hero-hi { font-size: 13px; }
-      .hero-hi .sep, .hero-hi .avail { display: none; }
-      .hero-roles { font-size: 11.5px; letter-spacing: .06em; }
-      .hero-title { font-size: 2rem; }
-      .hero-title br { display: none; }
-              .desk { gap: 22px 16px; margin-top: 48px; }
-      .t-ads, .t-chat { width: calc(58% - 8px); } .t-ig, .t-vid { width: calc(34% - 8px); }
-      .t-ana, .t-cal { display: none; }
       .case summary { grid-template-columns: 1fr 40px; gap: 14px; padding: 22px 20px; }
       .case-num, .case-headline { display: none; }
       .case-toggle { width: 40px; height: 40px; }
@@ -403,6 +455,7 @@
         <li><a href="#work" data-i18n="nav-work">Case Studies</a></li>
         <li><a href="#services" data-i18n="nav-services">Services</a></li>
         <li><a href="#contact" data-i18n="nav-contact">Contact</a></li>
+        <li class="nav-ind" aria-hidden="true"></li>
       </ul>
       <div class="nav-tools">
         <button class="tool-btn lang-toggle" id="langToggle" type="button" aria-label="Switch language">ID</button>
@@ -418,49 +471,31 @@
     </div>
   </nav>
 
-  <!-- ============ HERO: digital desk ============ -->
-  <section class="hero" id="hero">
-    <div class="container hero-center">
-      <div class="hero-hi intro intro-1">
-        <span class="avatar">U</span>
-        <span data-i18n="hero-hi">Hi, I'm Upridzal</span>
-        <span class="sep"></span>
-        <span class="avail"><span class="dot"></span><span data-i18n="hero-avail">Available for projects</span></span>
-      </div>
-      <p class="hero-roles intro intro-2"><span data-i18n="hero-label">Social Media Manager</span> · <span data-i18n="hero-label2">Content Creator</span></p>
-      <h1 class="hero-title intro intro-2">
-        <span data-i18n="hero-h1a">I manage</span> <span class="mark" data-i18n="hero-h1b">social media</span><br>
+  <div class="flood" aria-hidden="true"></div>
+  <main>
+  <!-- ============ HERO ============ -->
+  <section class="hero side-r" id="hero">
+    <div class="container">
+      <p class="hero-intro intro intro-1"><span data-i18n="hero-hi">Hi, I'm Upridzal</span>, <span data-i18n="hero-label">Social Media Manager</span> &amp; <span data-i18n="hero-label2">Content Creator</span></p>
+      <h1 class="hero-title">
+        <span data-i18n="hero-h1a">I manage</span><br>
+        <span class="mark" data-i18n="hero-h1b">social media</span><br>
         <span class="hl" data-i18n="hero-h1c">end to end.</span>
       </h1>
-      <p class="hero-sub intro intro-3" data-i18n="hero-sub">End-to-end social media: strategy, content, ads &amp; analytics.</p>
+      <p class="hero-sub intro intro-3" data-i18n="hero-sub">Strategy, content, ads, and reporting, handled by one person.</p>
       <div class="hero-ctas intro intro-4">
-        <a href="#work" class="btn btn-primary"><span data-i18n="hero-cta1">See Case Studies</span><svg class="icon"><use href="#i-arrow"/></svg></a>
-        <a href="#contact" class="btn"><span data-i18n="hero-cta2">Get in Touch</span></a>
+        <a href="#work" class="btn btn-primary" data-i18n="hero-cta1">See Case Studies</a>
+        <a href="#contact" class="btn" data-i18n="hero-cta2">Get in Touch</a>
       </div>
+      <p class="hero-hint intro intro-5" data-i18n="hero-hint">Go ahead, drag or tap anything around the phone.</p>
     </div>
-
-    <!-- Decorative platform illustrations (flat SVG, not screenshots) -->
-    <div class="desk" aria-hidden="true">
-
-      <div class="tile win t-ads pop" style="--d:.35s">
-        <div class="win-bar"><i></i><i></i><i></i><span>Ads Manager</span></div>
-        <svg class="ill" viewBox="0 0 220 124">
-          <rect class="ac o" x="12" y="10" width="76" height="26" rx="13"/>
-          <text class="tx" x="50" y="27.5" text-anchor="middle">ROAS 7x</text>
-          <rect class="ti o" x="24" y="80" width="24" height="30" rx="5"/>
-          <rect class="ti o" x="58" y="66" width="24" height="44" rx="5"/>
-          <rect class="ti o" x="92" y="72" width="24" height="38" rx="5"/>
-          <rect class="ti o" x="126" y="50" width="24" height="60" rx="5"/>
-          <rect class="pr o" x="160" y="30" width="24" height="80" rx="5"/>
-          <path class="o n" d="M36 66L70 52L104 58L138 36L170 17M162 15l8 2-1 8"/>
-          <path class="o n" d="M12 112h196"/>
-        </svg>
-      </div>
-
-      <div class="tile phone t-ig pop" style="--d:.5s">
-        <svg class="ill" viewBox="0 0 120 214">
+    <!-- On desktop the script lifts this stage out so it can travel the whole page -->
+    <div class="hero-slot">
+      <div class="stage" id="stage">
+        <div class="phone" id="phone">
+          <div class="glass"><div class="feed">
+            <div class="screen s-post" aria-hidden="true"><svg class="ill" viewBox="0 0 120 214">
           <defs><clipPath id="cp-ig"><rect x="10" y="50" width="100" height="92" rx="8"/></clipPath></defs>
-          <rect class="ink" x="44" y="10" width="32" height="6" rx="3"/>
           <circle class="ac o" cx="22" cy="32" r="9"/>
           <rect class="ink" x="38" y="26" width="42" height="5" rx="2.5"/>
           <rect class="ink dim" x="38" y="35" width="26" height="4" rx="2"/>
@@ -477,42 +512,29 @@
           <rect class="ink" x="12" y="176" width="58" height="5" rx="2.5"/>
           <rect class="ink dim" x="12" y="186" width="88" height="4" rx="2"/>
           <rect class="ink dim" x="12" y="195" width="52" height="4" rx="2"/>
+        </svg></div>
+            <div class="screen s-profile" aria-hidden="true"><img src="assets/profile.jpg" alt="" width="400" height="400" loading="lazy" /><strong>Upridzal</strong><p data-i18n="about-role">Social Media Manager &amp; Content Creator</p><div class="mini-feed"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="screen s-tools" aria-hidden="true"><span class="app"><b>Cv</b>Canva</span><span class="app"><b>Cc</b>CapCut</span><span class="app"><b>Cu</b>ClickUp</span><span class="app"><b>Tr</b>Trello</span><span class="app"><b>Cl</b>Claude</span><span class="app"><b>GP</b>ChatGPT</span><span class="app"><b>Ge</b>Gemini</span><span class="app"><b>Ad</b>Ads Manager</span><span class="app"><b>Tt</b>TikTok Ads</span></div>
+            <div class="screen s-cases" aria-hidden="true"><div class="reel"></div></div>
+            <div class="screen s-services" aria-hidden="true"><div class="reel"></div></div>
+            <div class="screen s-chat"><p class="chat-note" data-i18n="chat-note">Automatic replies. WhatsApp goes straight to me.</p><div class="chat-log" id="chat" role="log" aria-live="polite"></div></div>
+          </div></div>
+        </div>
+        <div class="desk" aria-hidden="true">
+      <div class="tile win t-ads pop" style="--d:.35s">
+        <div class="win-bar"><i></i><i></i><i></i><span>Ads Manager</span></div>
+        <svg class="ill" viewBox="0 0 220 124">
+          <rect class="ac o" x="12" y="10" width="76" height="26" rx="13"/>
+          <text class="tx" x="50" y="27.5" text-anchor="middle">ROAS 7x</text>
+          <rect class="ti o" x="24" y="80" width="24" height="30" rx="5"/>
+          <rect class="ti o" x="58" y="66" width="24" height="44" rx="5"/>
+          <rect class="ti o" x="92" y="72" width="24" height="38" rx="5"/>
+          <rect class="ti o" x="126" y="50" width="24" height="60" rx="5"/>
+          <rect class="pr o" x="160" y="30" width="24" height="80" rx="5"/>
+          <path class="o n" d="M36 66L70 52L104 58L138 36L170 17M162 15l8 2-1 8"/>
+          <path class="o n" d="M12 112h196"/>
         </svg>
-        <span class="tile-label">Instagram</span>
       </div>
-
-      <div class="tile win t-ana pop" style="--d:.65s">
-        <div class="win-bar"><i></i><i></i><i></i><span>Analytics</span></div>
-        <svg class="ill" viewBox="0 0 210 112">
-          <text class="tk big" x="10" y="22">+21%</text>
-          <path class="ti" d="M12 100V84L44 72L74 78L104 54L134 60L164 36L196 22V100Z"/>
-          <path class="pl" d="M12 84L44 72L74 78L104 54L134 60L164 36L196 22"/>
-          <circle class="pa o" cx="104" cy="54" r="4.5"/>
-          <circle class="ac o" cx="196" cy="22" r="6"/>
-          <path class="o n" d="M10 100h190"/>
-        </svg>
-      </div>
-
-      <div class="tile phone t-vid pop" style="--d:.45s">
-        <svg class="ill" viewBox="0 0 120 214">
-          <rect class="pr o" x="7" y="7" width="106" height="200" rx="17"/>
-          <rect class="pa" x="44" y="14" width="32" height="5" rx="2.5"/>
-          <rect class="ac o" x="16" y="28" width="50" height="20" rx="10"/>
-          <text class="tx" x="41" y="42" text-anchor="middle">1.4M</text>
-          <circle class="pa o" cx="54" cy="106" r="20"/>
-          <path class="ink" d="M48 96l16 10-16 10z"/>
-          <circle class="pa o" cx="96" cy="86" r="8"/>
-          <circle class="pa o" cx="96" cy="110" r="8"/>
-          <circle class="pa o" cx="96" cy="134" r="8"/>
-          <path class="pr" d="M96 90c-3-2-4.5-3.5-4.5-5.5a2.3 2.3 0 0 1 4.5-.7 2.3 2.3 0 0 1 4.5.7c0 2-1.5 3.5-4.5 5.5z"/>
-          <rect class="pa" x="16" y="164" width="56" height="5" rx="2.5"/>
-          <rect class="pa" x="16" y="175" width="44" height="4" rx="2" opacity=".6"/>
-          <circle class="ac o" cx="96" cy="180" r="10"/>
-          <circle class="ink" cx="96" cy="180" r="3"/>
-        </svg>
-        <span class="tile-label">TikTok</span>
-      </div>
-
       <div class="tile win t-chat pop" style="--d:.6s">
         <div class="win-bar"><i></i><i></i><i></i><span>WhatsApp Business</span></div>
         <svg class="ill" viewBox="0 0 210 128">
@@ -529,90 +551,70 @@
           <text class="tk" x="119" y="115" text-anchor="middle">Catalog</text>
         </svg>
       </div>
-
+      <div class="tile win t-ana pop" style="--d:.65s">
+        <div class="win-bar"><i></i><i></i><i></i><span>Analytics</span></div>
+        <svg class="ill" viewBox="0 0 210 112">
+          <text class="tk big" x="10" y="22">+21%</text>
+          <path class="ti" d="M12 100V84L44 72L74 78L104 54L134 60L164 36L196 22V100Z"/>
+          <path class="pl" d="M12 84L44 72L74 78L104 54L134 60L164 36L196 22"/>
+          <circle class="pa o" cx="104" cy="54" r="4.5"/>
+          <circle class="ac o" cx="196" cy="22" r="6"/>
+          <path class="o n" d="M10 100h190"/>
+        </svg>
+      </div>
       <div class="tile win t-cal pop" style="--d:.75s">
         <div class="win-bar"><i></i><i></i><i></i><span>Content Plan</span></div>
         <svg class="ill" viewBox="0 0 150 92"><rect class="pa o thin" x="7" y="8" width="16" height="16" rx="4"/><rect class="pa o thin" x="27" y="8" width="16" height="16" rx="4"/><rect class="ti o thin" x="47" y="8" width="16" height="16" rx="4"/><rect class="pa o thin" x="67" y="8" width="16" height="16" rx="4"/><rect class="pr o thin" x="87" y="8" width="16" height="16" rx="4"/><rect class="pa o thin" x="107" y="8" width="16" height="16" rx="4"/><rect class="pa o thin" x="127" y="8" width="16" height="16" rx="4"/><rect class="ac o thin" x="7" y="28" width="16" height="16" rx="4"/><rect class="pa o thin" x="27" y="28" width="16" height="16" rx="4"/><rect class="pa o thin" x="47" y="28" width="16" height="16" rx="4"/><rect class="ti o thin" x="67" y="28" width="16" height="16" rx="4"/><rect class="pa o thin" x="87" y="28" width="16" height="16" rx="4"/><rect class="pa o thin" x="107" y="28" width="16" height="16" rx="4"/><rect class="pr o thin" x="127" y="28" width="16" height="16" rx="4"/><rect class="pa o thin" x="7" y="48" width="16" height="16" rx="4"/><rect class="pr o thin" x="27" y="48" width="16" height="16" rx="4"/><rect class="pa o thin" x="47" y="48" width="16" height="16" rx="4"/><rect class="pa o thin" x="67" y="48" width="16" height="16" rx="4"/><rect class="ac o thin" x="87" y="48" width="16" height="16" rx="4"/><rect class="ti o thin" x="107" y="48" width="16" height="16" rx="4"/><rect class="pa o thin" x="127" y="48" width="16" height="16" rx="4"/><rect class="ti o thin" x="7" y="68" width="16" height="16" rx="4"/><rect class="pa o thin" x="27" y="68" width="16" height="16" rx="4"/><rect class="pa o thin" x="47" y="68" width="16" height="16" rx="4"/><rect class="pr o thin" x="67" y="68" width="16" height="16" rx="4"/><rect class="pa o thin" x="87" y="68" width="16" height="16" rx="4"/><rect class="pa o thin" x="107" y="68" width="16" height="16" rx="4"/><rect class="pa o thin" x="127" y="68" width="16" height="16" rx="4"/></svg>
       </div>
-
       <div class="sticker s-like pop" style="--d:.9s"><svg viewBox="0 0 24 24"><path d="M12 20.5c-5.5-3.6-9-6.9-9-10.6A4.6 4.6 0 0 1 12 7.6a4.6 4.6 0 0 1 9 2.3c0 3.7-3.5 7-9 10.6z"/></svg>+4K</div>
       <div class="sticker s-mega pop" style="--d:1s"><svg class="icon"><use href="#i-mega"/></svg></div>
-      <div class="sticker s-hash pop" style="--d:1.1s">#</div>
-      <div class="sticker s-mail pop" style="--d:1.2s"><svg class="icon"><use href="#i-mail"/></svg></div>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- ============ ABOUT ============ -->
-  <section id="about">
+  <section id="about" class="side-l">
     <div class="container">
       <div class="section-head reveal">
-        <div class="eyebrow"><b>01</b><span data-i18n="tag-about">Introduction</span></div>
         <h2 class="section-title" data-i18n="about-title">About Me</h2>
       </div>
-      <div class="about-grid">
-        <div class="about-text">
-          <p class="reveal" data-i18n="about-p1">Three years managing social media end to end: from strategy and content creation to paid ads and performance reporting.</p>
-          <p class="reveal" data-i18n="about-p2">Good social media isn't just posting. It's about <strong>a system you can repeat</strong>, measure, and keep improving week after week.</p>
-          <p class="reveal" data-i18n="about-p3">I also lean on AI to move faster, and I share how I work with others on TikTok.</p>
-          <div class="about-focus reveal">
-            <span class="label" data-i18n="about-focus">What I do</span>
-            <div class="chips">
-              <span class="chip">Social Media Management</span>
-              <span class="chip">Content Creation</span>
-              <span class="chip">Meta &amp; TikTok Ads</span>
-              <span class="chip">Copywriting</span>
-              <span class="chip">Analytics &amp; Reporting</span>
-            </div>
-          </div>
-        </div>
-        <div class="about-side reveal">
-          <div class="tile profile" style="--r:2deg">
-          <div class="photo-frame">
-            <img src="assets/profile.jpg" alt="Upridzal, Social Media Manager and Content Creator" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
-            <div class="photo-fallback">Add photo</div>
-          </div>
-          <div class="photo-caption">
-            <strong>Upridzal <svg class="verified" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.6 2 3.3-.2.9 3.2 2.7 1.9-1.1 3.1 1.1 3.1-2.7 1.9-.9 3.2-3.3-.2-2.6 2-2.6-2-3.3.2-.9-3.2-2.7-1.9 1.1-3.1-1.1-3.1 2.7-1.9.9-3.2 3.3.2z"/><path d="M8 12.2l2.7 2.7L16.2 9.4" fill="none" stroke="var(--pri-ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></strong>
-            <span data-i18n="about-role">Social Media Manager &amp; Content Creator</span>
-            <div class="profile-row">
-              <a href="#contact" data-i18n="pf-msg">Message</a>
-              <a href="https://tiktok.com/@upridzal" target="_blank" rel="noopener" data-i18n="pf-follow">Follow</a>
-            </div>
-          </div>
-          </div>
-        </div>
+      <div class="about-text">
+        <img class="me reveal" src="assets/profile.jpg" alt="Upridzal, Social Media Manager and Content Creator" width="400" height="400" loading="lazy" />
+        <p class="words" data-i18n="about-p1">Three years managing social media end to end: from strategy and content creation to paid ads and performance reporting.</p>
+        <p class="words" data-i18n="about-p2">Good social media isn't just posting. It's about <strong>a system you can repeat</strong>, measure, and keep improving week after week.</p>
+        <p class="words" data-i18n="about-p3">I also lean on AI to move faster, and I share how I work with others on TikTok.</p>
       </div>
-      <div class="stats-strip">
-        <div class="stat reveal"><span class="stat-ico"><svg class="icon"><use href="#i-cal"/></svg></span><div><div class="stat-num">3+</div><div class="stat-label" data-i18n="stat1">Years of Experience</div></div></div>
-        <div class="stat reveal"><span class="stat-ico"><svg class="icon"><use href="#i-camera"/></svg></span><div><div class="stat-num">100+</div><div class="stat-label" data-i18n="stat2">Content Created</div></div></div>
-        <div class="stat reveal"><span class="stat-ico"><svg class="icon"><use href="#i-coffee"/></svg></span><div><div class="stat-num">∞</div><div class="stat-label" data-i18n="stat3">Cups of Coffee</div></div></div>
+      <div class="stats-strip reveal">
+        <div><div class="stat-num">3+</div><div class="stat-label" data-i18n="stat1">Years of Experience</div></div>
+        <div><div class="stat-num">100+</div><div class="stat-label" data-i18n="stat2">Content Created</div></div>
+        <div><div class="stat-num">∞</div><div class="stat-label" data-i18n="stat3">Cups of Coffee</div></div>
       </div>
     </div>
   </section>
 
   <!-- ============ SKILLS ============ -->
-  <section id="skills">
+  <section id="skills" class="side-r">
     <div class="container">
       <div class="section-head reveal">
-        <div class="eyebrow"><b>02</b><span data-i18n="tag-skills">Capabilities</span></div>
         <h2 class="section-title" data-i18n="skills-title">Skill Stack</h2>
         <p class="section-desc" data-i18n="skills-desc">What I bring to every project.</p>
       </div>
-      <div class="skills-grid">
-        <div class="skill-group reveal">
-          <span class="skill-ico"><svg class="icon"><use href="#i-target"/></svg></span><h3>Strategy</h3>
+      <div>
+        <div class="row skill-group reveal">
+          <h3>Strategy</h3>
           <div class="chips"><span class="chip">Social Media Strategy</span><span class="chip">Content Planning</span><span class="chip">Audience Research</span><span class="chip">Brand Positioning</span></div>
         </div>
-        <div class="skill-group reveal">
-          <span class="skill-ico"><svg class="icon"><use href="#i-camera"/></svg></span><h3>Content &amp; Creative</h3>
+        <div class="row skill-group reveal">
+          <h3>Content &amp; Creative</h3>
           <div class="chips"><span class="chip">Content Creation</span><span class="chip">Copywriting</span><span class="chip">Short-form Video</span><span class="chip">Carousel Design</span></div>
         </div>
-        <div class="skill-group reveal">
-          <span class="skill-ico"><svg class="icon"><use href="#i-mega"/></svg></span><h3>Paid Ads</h3>
+        <div class="row skill-group reveal">
+          <h3>Paid Ads</h3>
           <div class="chips"><span class="chip">Meta Ads</span><span class="chip">TikTok Ads</span><span class="chip">Campaign Optimization</span></div>
         </div>
-        <div class="skill-group reveal">
-          <span class="skill-ico"><svg class="icon"><use href="#i-chart"/></svg></span><h3>Analytics &amp; Tools</h3>
+        <div class="row skill-group reveal">
+          <h3>Analytics &amp; Tools</h3>
           <div class="chips"><span class="chip">Performance Reporting</span><span class="chip">Meta Ads Manager</span><span class="chip">Canva</span><span class="chip">CapCut</span><span class="chip">ClickUp</span><span class="chip">Trello</span><span class="chip">Claude</span><span class="chip">ChatGPT</span><span class="chip">Gemini</span></div>
         </div>
       </div>
@@ -620,10 +622,9 @@
   </section>
 
   <!-- ============ CASE STUDIES ============ -->
-  <section id="work">
+  <section id="work" class="side-l">
     <div class="container">
       <div class="section-head reveal">
-        <div class="eyebrow"><b>03</b><span data-i18n="tag-works">The Work</span></div>
         <h2 class="section-title" data-i18n="works-title">Case Studies</h2>
         <p class="section-desc" data-i18n="works-desc">How I approached each project, from objective to result. Tap a project to read the full case.</p>
       </div>
@@ -631,7 +632,7 @@
       <div class="cases">
 
         <!-- 01 Personal Branding -->
-        <details class="case reveal" open>
+        <details class="case reveal">
           <summary>
             <span class="case-num">01</span>
             <div class="case-title">
@@ -913,7 +914,7 @@
             <div class="case-grid">
               <div class="case-block"><span class="label" data-i18n="l-obj">Objective</span><p data-i18n="pw-obj">Present my work in one place that is fast, clear, and easy to share.</p></div>
               <div class="case-block"><span class="label" data-i18n="l-chal">Challenge</span><ul data-i18n="pw-chal"><li>I am a marketer, not a developer.</li><li>The site had to stay light on any device.</li></ul></div>
-              <div class="case-block"><span class="label" data-i18n="l-steps">Approach</span><ol data-i18n="pw-steps"><li>Built with plain HTML, CSS, and JavaScript.</li><li>Used AI-assisted development (vibe coding) to iterate quickly.</li><li>Kept animations CSS-only so the page stays fast.</li></ol></div>
+              <div class="case-block"><span class="label" data-i18n="l-steps">Approach</span><ol data-i18n="pw-steps"><li>Built with plain HTML, CSS, and JavaScript.</li><li>Used AI-assisted development (vibe coding) to iterate quickly.</li><li>Hand-built every animation without libraries, and let them sleep when idle, so the page stays light.</li></ol></div>
               <div class="case-block"><span class="label" data-i18n="l-res">Result</span><ul data-i18n="pw-res"><li>The site you are reading, bilingual and fully responsive.</li></ul></div>
             </div>
           </div>
@@ -924,25 +925,24 @@
   </section>
 
   <!-- ============ SERVICES ============ -->
-  <section id="services">
+  <section id="services" class="side-r">
     <div class="container">
       <div class="section-head reveal">
-        <div class="eyebrow"><b>04</b><span data-i18n="tag-services">What I Offer</span></div>
         <h2 class="section-title" data-i18n="svc-title">Services</h2>
         <p class="section-desc" data-i18n="svc-desc">How I can help.</p>
       </div>
-      <div class="services-grid">
-        <div class="service reveal">
+      <div>
+        <div class="row service reveal">
           <div class="service-art"><svg class="ill" viewBox="0 0 130 92"><rect class="pa o" x="6" y="4" width="118" height="84" rx="10"/><circle class="ac o" cx="24" cy="21" r="8"/><rect class="ink" x="38" y="16" width="44" height="5" rx="2.5"/><rect class="ink dim" x="38" y="25" width="28" height="4" rx="2"/><rect class="ti o thin" x="16" y="38" width="28" height="20" rx="4"/><rect class="pr o thin" x="51" y="38" width="28" height="20" rx="4"/><rect class="ti o thin" x="86" y="38" width="28" height="20" rx="4"/><rect class="ac o thin" x="16" y="62" width="28" height="20" rx="4"/><rect class="ti o thin" x="51" y="62" width="28" height="20" rx="4"/><rect class="pr o thin" x="86" y="62" width="28" height="20" rx="4"/></svg></div>
           <h3 data-i18n="svc1-title">Social Media Management</h3>
           <p data-i18n="svc1-desc">End-to-end handling of your accounts: strategy, content calendar, posting, and monthly reporting. A social presence that runs consistently.</p>
         </div>
-        <div class="service reveal">
+        <div class="row service reveal">
           <div class="service-art"><svg class="ill" viewBox="0 0 130 92"><rect class="pa o" x="40" y="3" width="50" height="86" rx="10"/><rect class="pr o" x="46" y="12" width="38" height="56" rx="5"/><path class="pa" d="M60 31l12 9-12 9z"/><rect class="ink" x="47" y="74" width="26" height="4" rx="2"/><rect class="ink dim" x="47" y="81" width="18" height="3" rx="1.5"/><path class="ac o" d="M108 14l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path class="ti o" d="M22 52l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg></div>
           <h3 data-i18n="svc2-title">Content Creation</h3>
           <p data-i18n="svc2-desc">From concept to finished asset: copywriting, carousels, and short-form video. On-brand content with a clear direction, ready to publish.</p>
         </div>
-        <div class="service reveal">
+        <div class="row service reveal">
           <div class="service-art"><svg class="ill" viewBox="0 0 130 92"><rect class="pa o" x="8" y="36" width="13" height="18" rx="3"/><path class="pr o" d="M21 38L56 22V68L21 52Z"/><path class="o n" d="M26 54l5 16h8l-3-13"/><path class="o n" d="M64 36a12 12 0 0 1 0 18M70 29a21 21 0 0 1 0 32"/><path class="o n" d="M80 84h44"/><rect class="ti o" x="86" y="62" width="10" height="22" rx="2"/><rect class="ti o" x="100" y="50" width="10" height="34" rx="2"/><rect class="ac o" x="114" y="34" width="10" height="50" rx="2"/></svg></div>
           <h3 data-i18n="svc3-title">Paid Ads &amp; Growth</h3>
           <p data-i18n="svc3-desc">Meta and TikTok ads managed for real results: setup, optimization, and reporting. ROAS-focused, not vanity metrics.</p>
@@ -952,20 +952,12 @@
   </section>
 
   <!-- ============ CTA ============ -->
-  <section class="cta" id="contact">
+  <section class="cta side-l" id="contact">
     <div class="container cta-inner">
-      <div class="reveal">
-        <h2 class="cta-title"><span data-i18n="cta-h1">Got a project?</span><br><span class="mark" data-i18n="cta-h2">Let's talk.</span></h2>
-        <div class="cta-chat" aria-hidden="true">
-          <div class="bubble in" data-i18n="chat-1">Hi! Can you help grow our socials?</div>
-          <div class="bubble out" data-i18n="chat-2">Sure. Let's start with your goals.</div>
-          <div class="bubble in typing"><i></i><i></i><i></i></div>
-        </div>
-      </div>
-      <div class="reveal">
-        <p class="cta-desc" data-i18n="cta-desc">Open for freelance projects, collaborations, and quick consultations.</p>
-        <div class="cta-ctas">
-          <a href="http://wa.me/6281220694447" target="_blank" rel="noopener" class="btn btn-primary"><svg class="icon"><use href="#i-chat"/></svg><span data-i18n="cta-wa">Chat on WhatsApp</span></a>
+      <h2 class="cta-title"><span data-i18n="cta-h1">Got a project?</span><br><span class="mark" data-i18n="cta-h2">Let's talk.</span></h2>
+      <p class="cta-desc" data-i18n="cta-desc">Open for freelance projects, collaborations, and quick consultations.</p>
+      <div class="cta-ctas">
+          <a href="https://wa.me/6281220694447" target="_blank" rel="noopener" class="btn btn-primary"><svg class="icon"><use href="#i-chat"/></svg><span data-i18n="cta-wa">Chat on WhatsApp</span></a>
           <a href="mailto:upridzalpratama@gmail.com" class="btn"><svg class="icon"><use href="#i-mail"/></svg><span data-i18n="cta-email">Send an Email</span></a>
         </div>
         <div class="socials">
@@ -973,16 +965,16 @@
           <a href="https://www.linkedin.com/in/upridzalmadanipratama/" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zm1.78 13.02H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
           <a href="mailto:upridzalpratama@gmail.com"><svg class="icon"><use href="#i-mail"/></svg>upridzalpratama@gmail.com</a>
         </div>
-      </div>
     </div>
+    <div class="slot-end"></div>
+    <footer>
+      <div class="container"><div class="footer-inner">
+        <p class="tagline">Built with vibe. Driven by strategy<i>.</i></p>
+        <a href="#hero" class="to-top" data-i18n="to-top">Back to top</a>
+      </div></div>
+    </footer>
   </section>
-
-  <footer>
-    <div class="container footer-inner">
-      <p class="tagline">Built with vibe. Driven by strategy<i>.</i></p>
-      <a href="#hero" class="to-top"><span data-i18n="to-top">Back to top</span> ↑</a>
-    </div>
-  </footer>
+  </main>
 
   <script>
     // Backtick strings everywhere so apostrophes never break the script.
@@ -991,7 +983,7 @@
         'nav-about': `About`, 'nav-skills': `Skills`, 'nav-work': `Case Studies`, 'nav-services': `Services`, 'nav-contact': `Contact`,
         'hero-label': `Social Media Manager`, 'hero-label2': `Content Creator`, 'hero-avail': `Available for projects`,
         'hero-h1a': `I manage`, 'hero-h1b': `social media`, 'hero-h1c': `end to end.`,
-        'hero-sub': `End-to-end social media: strategy, content, ads &amp; analytics.`,
+        'hero-sub': `Strategy, content, ads, and reporting, handled by one person.`,
         'hero-cta1': `See Case Studies`, 'hero-cta2': `Get in Touch`,
         'tag-about': `Introduction`, 'about-title': `About Me`,
         'about-p1': `Three years managing social media end to end: from strategy and content creation to paid ads and performance reporting.`,
@@ -1043,7 +1035,7 @@
 
         'pw-obj': `Present my work in one place that is fast, clear, and easy to share.`,
         'pw-chal': `<li>I am a marketer, not a developer.</li><li>The site had to stay light on any device.</li>`,
-        'pw-steps': `<li>Built with plain HTML, CSS, and JavaScript.</li><li>Used AI-assisted development (vibe coding) to iterate quickly.</li><li>Kept animations CSS-only so the page stays fast.</li>`,
+        'pw-steps': `<li>Built with plain HTML, CSS, and JavaScript.</li><li>Used AI-assisted development (vibe coding) to iterate quickly.</li><li>Hand-built every animation without libraries, and let them sleep when idle, so the page stays light.</li>`,
         'pw-res': `<li>The site you are reading, bilingual and fully responsive.</li>`,
 
         'tag-services': `What I Offer`, 'svc-title': `Services`, 'svc-desc': `How I can help.`,
@@ -1057,13 +1049,13 @@
         'cta-desc': `Open for freelance projects, collaborations, and quick consultations.`,
         'cta-wa': `Chat on WhatsApp`, 'cta-email': `Send an Email`, 'to-top': `Back to top`,
         'hero-hi': `Hi, I'm Upridzal`, 'pf-msg': `Message`, 'pf-follow': `Follow`,
-        'chat-1': `Hi! Can you help grow our socials?`, 'chat-2': `Sure. Let's start with your goals.`,
+        'hero-hint': `Go ahead, drag or tap anything around the phone.`, 'chat-note': `Automatic replies. WhatsApp goes straight to me.`,
       },
       id: {
         'nav-about': `Tentang`, 'nav-skills': `Keahlian`, 'nav-work': `Studi Kasus`, 'nav-services': `Layanan`, 'nav-contact': `Kontak`,
         'hero-label': `Social Media Manager`, 'hero-label2': `Content Creator`, 'hero-avail': `Tersedia untuk project`,
         'hero-h1a': `Saya kelola`, 'hero-h1b': `social media`, 'hero-h1c': `secara end to end.`,
-        'hero-sub': `Social media end-to-end: strategi, konten, iklan &amp; analitik.`,
+        'hero-sub': `Strategi, konten, iklan, sampai laporan, dikerjakan satu orang.`,
         'hero-cta1': `Lihat Studi Kasus`, 'hero-cta2': `Hubungi Saya`,
         'tag-about': `Perkenalan`, 'about-title': `Tentang Saya`,
         'about-p1': `Tiga tahun mengelola social media secara end to end: dari strategi dan pembuatan konten hingga iklan berbayar dan pelaporan performa.`,
@@ -1115,7 +1107,7 @@
 
         'pw-obj': `Menampilkan karya saya di satu tempat yang cepat, jelas, dan mudah dibagikan.`,
         'pw-chal': `<li>Saya marketer, bukan developer.</li><li>Situsnya harus tetap ringan di perangkat apa pun.</li>`,
-        'pw-steps': `<li>Dibangun dengan HTML, CSS, dan JavaScript murni.</li><li>Memakai AI-assisted development (vibe coding) agar iterasinya cepat.</li><li>Animasi dibuat murni dengan CSS supaya halaman tetap ringan.</li>`,
+        'pw-steps': `<li>Dibangun dengan HTML, CSS, dan JavaScript murni.</li><li>Memakai AI-assisted development (vibe coding) agar iterasinya cepat.</li><li>Semua animasi dibuat tanpa library dan berhenti saat tidak dipakai, supaya halaman tetap ringan.</li>`,
         'pw-res': `<li>Situs yang sedang kamu baca ini, dua bahasa dan sepenuhnya responsif.</li>`,
 
         'tag-services': `Yang Saya Tawarkan`, 'svc-title': `Layanan`, 'svc-desc': `Apa yang bisa saya bantu.`,
@@ -1129,11 +1121,31 @@
         'cta-desc': `Terbuka untuk project freelance, kolaborasi, dan konsultasi singkat.`,
         'cta-wa': `Chat via WhatsApp`, 'cta-email': `Kirim Email`, 'to-top': `Kembali ke atas`,
         'hero-hi': `Halo, saya Upridzal`, 'pf-msg': `Kirim Pesan`, 'pf-follow': `Ikuti`,
-        'chat-1': `Halo! Bisa bantu kembangkan sosmed kami?`, 'chat-2': `Bisa. Kita mulai dari tujuan bisnismu dulu.`,
+        'hero-hint': `Coba geser atau ketuk benda di sekitar HP ini.`, 'chat-note': `Balasan otomatis. Kalau WhatsApp, langsung ke saya.`,
       }
     };
 
+    const chatScript = {
+      en: {
+        hello: `Hi! What do you need help with?`, go: `Continue on WhatsApp`,
+        options: [
+          { pick: `Run my social media`, say: `I need someone to run our social media.`, reply: `I can handle the strategy, content calendar, posting, and monthly report. Send me your account link and we'll start there.`, message: `Hi Upridzal, I need help running our social media. Here's our account: ` },
+          { pick: `Make content`, say: `I need content made.`, reply: `I do copywriting, carousels, and short-form video. Tell me the topic and where it will be posted.`, message: `Hi Upridzal, I need content made. The topic is: ` },
+          { pick: `Run ads`, say: `I want to run ads.`, reply: `I set up, optimize, and report on Meta and TikTok ads. Tell me what you sell and your rough budget.`, message: `Hi Upridzal, I want to run ads. We sell: ` },
+        ],
+      },
+      id: {
+        hello: `Halo! Lagi butuh bantuan apa?`, go: `Lanjut di WhatsApp`,
+        options: [
+          { pick: `Kelola sosmed`, say: `Saya butuh orang untuk kelola sosmed.`, reply: `Saya bisa pegang strategi, kalender konten, posting, sampai laporan bulanan. Kirim link akunmu, kita mulai dari situ.`, message: `Halo Upridzal, saya butuh bantuan kelola sosmed. Ini akun kami: ` },
+          { pick: `Bikin konten`, say: `Saya butuh dibuatkan konten.`, reply: `Saya mengerjakan copywriting, carousel, dan video pendek. Ceritakan topiknya dan mau diposting di mana.`, message: `Halo Upridzal, saya butuh dibuatkan konten. Topiknya: ` },
+          { pick: `Jalankan iklan`, say: `Saya mau pasang iklan.`, reply: `Saya urus setup, optimasi, dan laporan iklan Meta dan TikTok. Ceritakan produkmu dan kisaran budgetnya.`, message: `Halo Upridzal, saya mau pasang iklan. Produk kami: ` },
+        ],
+      },
+    };
+
     let lang = 'en';
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     const langBtn = document.getElementById('langToggle');
     langBtn.addEventListener('click', () => {
@@ -1145,6 +1157,9 @@
       langBtn.textContent = lang === 'en' ? 'ID' : 'EN';
       langBtn.classList.toggle('active-id', lang === 'id');
       document.documentElement.lang = lang;
+      splitWords();
+      resetChat();
+      onScroll();
     });
 
     // Dark mode: the head script already set data-theme; this only flips and remembers it
@@ -1158,7 +1173,19 @@
     applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
     themeBtn.addEventListener('click', () => {
       const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      applyTheme(next);
+      if (document.startViewTransition && !calm.matches) {
+        // The new theme spreads out from the button
+        const b = themeBtn.getBoundingClientRect();
+        const x = b.left + b.width / 2, y = b.top + b.height / 2;
+        const r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+        document.startViewTransition(() => applyTheme(next)).ready.then(() => {
+          document.documentElement.animate(
+            { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+            { duration: 650, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', pseudoElement: '::view-transition-new(root)' });
+        }).catch(() => {});
+      } else {
+        applyTheme(next);
+      }
       try { localStorage.setItem('theme', next); } catch (e) {}
     });
 
@@ -1166,6 +1193,7 @@
     const navbar = document.getElementById('navbar');
     const navLinks = [...document.querySelectorAll('.nav-menu a')];
     const sections = navLinks.map(a => document.querySelector(a.getAttribute('href')));
+    const navInd = document.querySelector('.nav-ind');
     let ticking = false;
     function onScroll() {
       const y = window.scrollY;
@@ -1173,12 +1201,16 @@
       let current = -1;
       sections.forEach((s, i) => { if (s && y >= s.offsetTop - 200) current = i; });
       navLinks.forEach((a, i) => a.classList.toggle('active', i === current));
+      const a = navLinks[current];
+      navInd.style.opacity = a ? 1 : 0;
+      if (a) { navInd.style.width = a.offsetWidth + 'px'; navInd.style.transform = `translateX(${a.offsetLeft}px)`; }
+      kickScene();
+      fillWords();
       ticking = false;
     }
     window.addEventListener('scroll', () => {
       if (!ticking) { requestAnimationFrame(onScroll); ticking = true; }
     }, { passive: true });
-    onScroll();
 
     // Mobile menu
     const hamburger = document.getElementById('hamburger');
@@ -1189,14 +1221,505 @@
     hamburger.addEventListener('click', () => setMenu(!document.body.classList.contains('nav-open')));
     navLinks.forEach(a => a.addEventListener('click', () => setMenu(false)));
 
-    // Scroll reveal: IntersectionObserver only, each element unobserved after showing
+    // ---------- Motion ----------
+    const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+    const BACK = 'cubic-bezier(0.34, 1.56, 0.64, 1)';
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    function anim(el, frames, opts) {
+      if (!el || calm.matches) return null;
+      return el.animate(frames, { duration: 600, easing: EASE, fill: 'backwards', ...opts });
+    }
+    const popIn = (els, gap = 60, delay = 0) => els.forEach((el, i) =>
+      anim(el, [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 450, easing: BACK, delay: delay + i * gap }));
+    const growUp = els => els.forEach((el, i) => {
+      el.classList.add('grow');
+      anim(el, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 650, easing: BACK, delay: i * 80 });
+    });
+    const draw = (path, delay = 0) => {
+      path.setAttribute('pathLength', 1);
+      anim(path, [{ strokeDasharray: '1 1', strokeDashoffset: 1 }, { strokeDasharray: '1 1', strokeDashoffset: 0 }], { duration: 1100, delay });
+    };
+
+    // Counts up to whatever number the element already shows ("1.4M", "4,000+")
+    function countUp(el, ms = 1100) {
+      const text = el.dataset.full || (el.dataset.full = el.textContent);
+      const m = text.match(/^([\d.,]+)(.*)$/);
+      if (!m || calm.matches) return;
+      const target = parseFloat(m[1].replace(/,/g, ''));
+      const decimals = (m[1].split('.')[1] || '').length;
+      const t0 = performance.now();
+      const run = el.run = {};
+      (function tick(now) {
+        if (el.run !== run) return;
+        const p = Math.min(Math.max((now - t0) / ms, 0), 1);
+        const v = target * (1 - Math.pow(1 - p, 4));
+        el.textContent = p === 1 ? text : v.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + m[2];
+        if (p < 1) requestAnimationFrame(tick);
+      })(t0);
+    }
+
+    // ---------- Scroll scene ----------
+    // Desktop: the phone is fixed and weaves between sections. Mobile: it sits in the hero and lands again in contact.
+    const wide = window.matchMedia('(min-width: 1000px)');
+    const stage = document.getElementById('stage');
+    const phone = document.getElementById('phone');
+    const feed = phone.querySelector('.feed');
+    const flood = document.querySelector('.flood');
+    const chatScreen = phone.querySelector('.s-chat');
+    const heroSlot = document.querySelector('.hero-slot');
+    const endSlot = document.querySelector('.slot-end');
+    const scenes = ['hero', 'about', 'skills', 'work', 'services', 'contact'].map(id => document.getElementById(id));
+    const ctaInner = document.querySelector('.cta-inner');
+    const beforeCta = scenes[4].querySelector('.container');
+    const SIDE = [1, -1, 1, -1, 1, -1], TILT = [5, -4, 4, -3, 4, 0];
+    const TONE = ['--bg', '--bg-2', '--tone', '--bg', '--bg-2', '--bg-2'];
+    const clamp = v => Math.max(0, Math.min(1, v));
+    const smooth = v => { v = clamp(v); return v * v * (3 - 2 * v); };
+    const mix = (a, b, t) => a + (b - a) * t;
+    let tops = [], phoneX = [], absorb = 0, phoneAt = { x: 0, y: 0 };
+    let sy = window.scrollY, sceneFrame = 0, sceneLast = 0;
+
+    // Case results and service drawings become reels inside the phone
+    const caseEls = [...document.querySelectorAll('.case')];
+    const serviceRows = [...document.querySelectorAll('.service')];
+    const skillRows = [...document.querySelectorAll('.skill-group')];
+    const caseReel = phone.querySelector('.s-cases .reel');
+    const serviceReel = phone.querySelector('.s-services .reel');
+    const line = (cls, from) => {
+      const d = document.createElement('span');
+      d.className = cls;
+      d.innerHTML = from.innerHTML;
+      if (from.dataset.i18n) d.dataset.i18n = from.dataset.i18n;
+      return d;
+    };
+    caseEls.forEach(c => {
+      const card = document.createElement('div');
+      const proof = c.querySelector('.proof img');
+      card.append(line('num', c.querySelector('.case-headline strong')), line('what', c.querySelector('.case-headline span')));
+      if (proof) {
+        const img = document.createElement('img');
+        img.alt = '';
+        img.loading = 'lazy';
+        img.src = proof.getAttribute('src').replace('proof/', 'proof/thumb/');
+        card.append(img);
+      }
+      card.append(line('who', c.querySelector('h3')));
+      caseReel.append(card);
+    });
+    serviceRows.forEach(s => {
+      const card = document.createElement('div');
+      card.append(s.querySelector('.ill').cloneNode(true), line('who', s.querySelector('h3')));
+      serviceReel.append(card);
+    });
+
+    const playing = { c: -1, s: -1, k: -1 };
+    const nearest = els => {
+      const mid = window.innerHeight * .46;
+      let best = 0, gap = Infinity;
+      els.forEach((el, i) => {
+        const b = el.getBoundingClientRect();
+        const d = b.top > mid ? b.top - mid : b.bottom < mid ? mid - b.bottom : 0;
+        if (d < gap) { gap = d; best = i; }
+      });
+      return best;
+    };
+    function syncRows(pos) {
+      if (pos > 1.4 && pos < 2.6) {
+        const k = nearest(skillRows);
+        if (k !== playing.k) { playing.k = k; skillRows.forEach((r, i) => r.classList.toggle('active', i === k)); }
+      }
+      if (pos > 2.4 && pos < 3.6) {
+        const c = nearest(caseEls);
+        if (c !== playing.c) {
+          playing.c = c;
+          caseReel.style.transform = `translateY(${-c * 100}%)`;
+          countUp(caseReel.children[c].querySelector('.num'), 900);
+        }
+      }
+      if (pos > 3.4 && pos < 4.6) {
+        const s = nearest(serviceRows);
+        if (s !== playing.s) {
+          playing.s = s;
+          serviceReel.style.transform = `translateY(${-s * 100}%)`;
+          serviceRows.forEach((r, i) => r.classList.toggle('active', i === s));
+          serviceActs[s](serviceReel.children[s]);
+        }
+      }
+    }
+
+    function measureScene() {
+      const y = window.scrollY;
+      tops = scenes.map(s => s.getBoundingClientRect().top + y);
+      const w = document.documentElement.clientWidth;
+      const left = (w - Math.min(w, 1240)) / 2 + 28, half = w < 1251 ? 160 : 200;
+      phoneX = SIDE.map(s => s > 0 ? w - left - half : left + half);
+      if (w > 1350) phoneX[0] -= 50;
+      stage.style.setProperty('--px', wide.matches ? phoneX[0] + 'px' : '50%');
+    }
+
+    function drawScene(y) {
+      const vh = window.innerHeight, vw = document.documentElement.clientWidth;
+      let pos = 0;
+      for (let i = 1; i < tops.length; i++) pos += smooth((vh * .88 - (tops[i] - y)) / (vh * .76));
+      if (calm.matches) pos = Math.round(pos);
+      const i = Math.min(Math.floor(pos), 4), f = pos - i;
+      document.body.style.backgroundColor = `color-mix(in srgb, var(${TONE[i]}) ${(100 - f * 100).toFixed(1)}%, var(${TONE[i + 1]}))`;
+
+      const last = clamp(pos - 4);
+      let cx, cy;
+      if (wide.matches) {
+        const dip = Math.sin(Math.PI * f), over = Math.max(0, y - tops[5]);
+        cx = mix(phoneX[i], phoneX[i + 1], f);
+        cy = vh / 2 + 22 - over;
+        const turn = mix(TILT[i], TILT[i + 1], f) + dip * (SIDE[i] > 0 ? -11 : 11);
+        phone.style.transform = `translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0) rotate(${turn.toFixed(2)}deg) scale(${(1 - dip * .24).toFixed(3)})`;
+        feed.style.transform = `translateY(${(-pos / 6 * 100).toFixed(3)}%)`;
+        phoneAt = { x: cx - vw / 2, y: cy - vh / 2 };
+        absorb = smooth((y - vh * .04) / (vh * .5));
+        stage.classList.toggle('front', last > .9);
+        chatScreen.inert = last < .9;
+      } else {
+        // Move the phone to the contact slot only while neither slot is on screen
+        const atEnd = y + vh * 1.15 > tops[5];
+        if (atEnd !== (phone.parentNode === endSlot)) (atEnd ? endSlot : stage).prepend(phone);
+        phone.style.transform = atEnd ? 'none' : 'rotate(3deg)';
+        feed.style.transform = `translateY(${atEnd ? -500 / 6 : 0}%)`;
+        chatScreen.inert = !atEnd;
+        const box = stage.getBoundingClientRect();
+        absorb = smooth((vh * .42 - (box.top + box.height / 2)) / (vh * .4));
+        phoneAt = { x: 0, y: 0 };
+        cx = vw / 2; cy = vh * .9;
+      }
+      if (calm.matches) desk.style.visibility = wide.matches && pos > 0 ? 'hidden' : '';
+      flood.style.clipPath = `circle(${(last * Math.hypot(vw, vh)).toFixed(0)}px at ${cx.toFixed(0)}px ${cy.toFixed(0)}px)`;
+      ctaInner.style.opacity = clamp((last - .72) / .25);
+      beforeCta.style.opacity = 1 - clamp(last * 2.4);
+      navbar.classList.toggle('on-blue', last > .6);
+      syncRows(pos);
+      kickDesk();
+    }
+
+    // The scene trails the scroll slightly, then sleeps
+    function sceneStep(now) {
+      const dt = Math.min((now - sceneLast) / 1000, .1);
+      sceneLast = now;
+      const y = window.scrollY;
+      sy = calm.matches || !wide.matches ? y : sy + (y - sy) * (1 - Math.exp(-dt * 11));
+      if (Math.abs(y - sy) < .4) sy = y;
+      drawScene(sy);
+      sceneFrame = sy === y ? 0 : requestAnimationFrame(sceneStep);
+    }
+    function kickScene() {
+      if (!sceneFrame) { sceneLast = performance.now() - 16; sceneFrame = requestAnimationFrame(sceneStep); }
+    }
+    function placeStage() {
+      if (wide.matches) {
+        if (stage.parentNode !== document.body) document.body.append(stage);
+        if (phone.parentNode !== stage) stage.prepend(phone);
+      } else {
+        if (stage.parentNode !== heroSlot) heroSlot.append(stage);
+      }
+      measureScene();
+      phoneAt = wide.matches ? { x: phoneX[0] - document.documentElement.clientWidth / 2, y: 22 } : { x: 0, y: 0 };
+    }
+
+    // Hero objects: each one is on a spring. Drag to throw it, tap to make it do its job.
+    const desk = document.querySelector('.desk');
+    placeStage();
+    const hint = document.querySelector('.hero-hint');
+    const acts = {
+      't-ads': el => { growUp(el.querySelectorAll('rect.ti, rect.pr')); draw(el.querySelector('path'), 250); popIn([el.querySelector('.ac'), el.querySelector('.tx')], 0, 700); },
+      't-ana': el => {
+        const area = el.querySelector('path.ti');
+        area.classList.add('grow');
+        anim(area, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 900, delay: 300 });
+        draw(el.querySelector('.pl'));
+        popIn(el.querySelectorAll('circle'), 350, 500);
+        countTo(el.querySelector('.big'), 21, v => '+' + v + '%');
+      },
+      't-chat': el => {
+        const r = [...el.querySelectorAll('rect, path, text')];
+        popIn(r.slice(0, 3), 70); popIn(r.slice(3, 7), 70, 450); popIn(r.slice(7), 60, 950);
+      },
+      't-cal': el => popIn(el.querySelectorAll('rect'), 22),
+    };
+    function countTo(el, target, format) {
+      if (calm.matches) return;
+      const t0 = performance.now();
+      (function tick(now) {
+        const p = Math.min(Math.max((now - t0) / 1100, 0), 1);
+        el.textContent = format(Math.round(target * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) requestAnimationFrame(tick);
+      })(t0);
+    }
+    function act(el) {
+      const key = Object.keys(acts).find(k => el.classList.contains(k));
+      if (key) acts[key](el);
+      else anim(el, [{ rotate: '0deg' }, { rotate: '360deg' }], { duration: 700, easing: BACK });
+    }
+
+    let kickDesk = () => {}, remeasureDesk = () => {};
+    if (!calm.matches) {
+      desk.classList.add('live');
+      const t0 = performance.now();
+      const items = [...desk.children].map((el, i) => {
+        const css = getComputedStyle(el);
+        return {
+          el, rot: parseFloat(css.getPropertyValue('--r')) || 0,
+          depth: el.classList.contains('sticker') ? 1.7 : .7 + (i % 3) * .3,
+          born: t0 + parseFloat(css.getPropertyValue('--d')) * 1000,
+          x: 0, y: 0, vx: 0, vy: 0, s: 1, over: false, drag: null, landed: false,
+        };
+      });
+      let mx = 0, my = 0, frame = 0, last = 0;
+
+      const measure = first => {
+        const cx = desk.clientWidth / 2, cy = desk.clientHeight / 2;
+        items.forEach(o => {
+          o.hx = o.el.offsetLeft + o.el.offsetWidth / 2 - cx;
+          o.hy = o.el.offsetTop + o.el.offsetHeight / 2 - cy;
+          if (first) { o.x = (phoneAt.x - o.hx) * .75; o.y = (phoneAt.y - o.hy) * .75; }
+        });
+      };
+      const place = o => {
+        const lean = Math.max(-16, Math.min(16, o.vx * .018));
+        o.el.style.transform = `translate3d(${o.x.toFixed(2)}px,${o.y.toFixed(2)}px,0) rotate(${(o.over ? lean : o.rot + lean).toFixed(2)}deg) scale(${o.s.toFixed(3)})`;
+      };
+      const step = now => {
+        const dt = Math.min((now - last) / 1000, 1 / 30);
+        last = now;
+        let busy = false;
+        items.forEach((o, i) => {
+          if (now < o.born) { busy = true; return; }
+          let tx = -mx * 34 * o.depth, ty = -my * 26 * o.depth, k = 90, c = 11;
+          // Leaving the hero pulls every object into the phone, one after another
+          const pull = smooth(absorb * 1.5 - i * .1);
+          if (pull > .995 && o.s < .02) { o.el.style.visibility = 'hidden'; o.x = phoneAt.x - o.hx; o.y = phoneAt.y - o.hy; return; }
+          o.el.style.visibility = '';
+          tx = mix(tx, phoneAt.x - o.hx, pull); ty = mix(ty, phoneAt.y - o.hy, pull);
+          if (pull > 0) { k = 170; c = 24; }
+          if (o.drag) { tx = o.drag.x; ty = o.drag.y; k = 420; c = 30; }
+          o.vx += (k * (tx - o.x) - c * o.vx) * dt;
+          o.vy += (k * (ty - o.y) - c * o.vy) * dt;
+          o.x += o.vx * dt; o.y += o.vy * dt;
+          const s = (o.drag ? 1.08 : o.over ? 1.04 : 1) * (1 - pull);
+          o.s += (s - o.s) * Math.min(dt * 14, 1);
+          if (Math.abs(o.vx) + Math.abs(o.vy) > 1 || Math.abs(tx - o.x) + Math.abs(ty - o.y) > .3 || Math.abs(s - o.s) > .002) busy = true;
+          if (!o.landed && now > o.born + 450) { o.landed = true; if (o.el.classList.contains('tile')) act(o.el); }
+          if (!o.landed) busy = true;
+          place(o);
+        });
+        frame = busy ? requestAnimationFrame(step) : 0;
+        // Dropping will-change at rest makes the browser redraw scaled objects sharply
+        desk.classList.toggle('moving', busy);
+      };
+      // The loop sleeps as soon as everything has settled
+      const kick = () => { if (!frame) { last = performance.now(); frame = requestAnimationFrame(step); } };
+      kickDesk = kick;
+
+      measure(true);
+      items.forEach(place);
+      kick();
+      remeasureDesk = () => { measure(false); kick(); };
+
+      if (finePointer) {
+        window.addEventListener('pointermove', e => {
+          if (absorb > .9) return;
+          mx = e.clientX / window.innerWidth - .5;
+          my = e.clientY / window.innerHeight - .5;
+          kick();
+        });
+      }
+      items.forEach(o => {
+        o.el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { o.over = true; kick(); } });
+        o.el.addEventListener('pointerleave', () => { o.over = false; kick(); });
+        o.el.addEventListener('pointerdown', e => {
+          if (e.button) return;
+          const sx = e.clientX - o.x, sy = e.clientY - o.y;
+          let moved = false;
+          o.el.setPointerCapture(e.pointerId);
+          o.el.classList.add('held');
+          const move = ev => {
+            if (!moved && Math.hypot(ev.clientX - e.clientX, ev.clientY - e.clientY) < 6) return;
+            moved = true;
+            o.drag = { x: ev.clientX - sx, y: ev.clientY - sy };
+            kick();
+          };
+          const end = ev => {
+            o.drag = null;
+            o.el.classList.remove('held');
+            o.el.removeEventListener('pointermove', move);
+            o.el.removeEventListener('pointerup', end);
+            o.el.removeEventListener('pointercancel', end);
+            if (ev.type === 'pointerup') { hint.classList.add('done'); if (!moved) act(o.el); }
+            kick();
+          };
+          o.el.addEventListener('pointermove', move);
+          o.el.addEventListener('pointerup', end);
+          o.el.addEventListener('pointercancel', end);
+        });
+      });
+    } else {
+      hint.remove();
+    }
+
+    // About: words fill in as they are scrolled past
+    const readable = [...document.querySelectorAll('.words')];
+    function splitWords() {
+      readable.forEach(p => {
+        const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(n => {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(part => {
+            if (!part.trim()) { frag.append(part); return; }
+            const w = document.createElement('span');
+            w.className = 'w';
+            w.textContent = part;
+            frag.append(w);
+          });
+          n.replaceWith(frag);
+        });
+      });
+      fillWords();
+    }
+    function fillWords() {
+      const h = window.innerHeight;
+      readable.forEach(p => {
+        const box = p.getBoundingClientRect();
+        if (box.top > h && !calm.matches) return;
+        const done = calm.matches ? 1 : (h * .88 - box.top) / (h * .3 + box.height);
+        const words = p.querySelectorAll('.w');
+        words.forEach((w, i) => w.classList.toggle('on', i / words.length < done));
+        p.querySelectorAll('strong').forEach(s => s.classList.toggle('on', s.lastElementChild.classList.contains('on')));
+      });
+    }
+    splitWords();
+
+    // Case studies: animated open/close, with the numbers counting up on open
+    function openCaseMotion(c) {
+      c.querySelectorAll('.case-stats strong').forEach(el => countUp(el));
+      c.querySelectorAll('.case-block li').forEach((li, i) =>
+        anim(li, [{ opacity: 0, transform: 'translateX(-14px)' }, { opacity: 1, transform: 'none' }], { duration: 500, delay: 120 + i * 45 }));
+    }
+    document.querySelectorAll('.case').forEach(c => {
+      const summary = c.querySelector('summary');
+      let running = null;
+      summary.addEventListener('click', e => {
+        if (calm.matches) return;
+        e.preventDefault();
+        const from = c.offsetHeight;
+        if (running) running.cancel();
+        const opening = !c.open || c.classList.contains('closing');
+        c.classList.toggle('closing', !opening);
+        c.classList.add('moving');
+        if (opening) { c.open = true; }
+        const to = opening ? c.offsetHeight : summary.offsetHeight + c.offsetHeight - c.clientHeight;
+        const run = running = c.animate([{ height: from + 'px' }, { height: to + 'px' }], { duration: opening ? 550 : 380, easing: EASE });
+        if (opening) openCaseMotion(c);
+        run.onfinish = () => {
+          if (!opening) c.open = false;
+          c.classList.remove('moving', 'closing');
+          running = null;
+        };
+      });
+    });
+
+    // Services: each drawing performs its service on reveal and on hover
+    const serviceActs = [
+      art => popIn(art.querySelectorAll('rect.thin'), 70),
+      art => {
+        anim(art.querySelectorAll('path.pa')[0], [{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { easing: BACK });
+        popIn(art.querySelectorAll('path.ac, path.ti'), 140, 200);
+      },
+      art => {
+        growUp([...art.querySelectorAll('rect.ti, rect.ac')]);
+        anim(art.querySelector('path.pr'), [{ transform: 'rotate(0)' }, { transform: 'rotate(-10deg)' }, { transform: 'rotate(6deg)' }, { transform: 'rotate(0)' }], { duration: 500 });
+        draw(art.querySelectorAll('path.n')[1], 150);
+      },
+    ];
+    const scrubbed = !calm.matches && CSS.supports('animation-timeline: view()');
+    // Reveal once, then drop the class so each component gets its own hover transition back
     const io = new IntersectionObserver(entries => {
+      let n = 0;
       entries.forEach(e => {
-        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+        if (!e.isIntersecting) return;
+        const el = e.target, delay = n++ * 90;
+        io.unobserve(el);
+        if (!scrubbed) el.style.transitionDelay = delay + 'ms';
+        el.classList.add('visible');
+        if (!scrubbed) setTimeout(() => { el.classList.remove('reveal', 'visible'); el.style.transitionDelay = ''; }, delay + 1000);
+        el.querySelectorAll('.stat-num').forEach(s => countUp(s, 1300));
       });
     }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    document.querySelectorAll('.reveal').forEach(el => {
+      io.observe(el);
+      if (!scrubbed) return;
+      el.classList.remove('reveal');
+      if (el.classList.contains('section-head')) [...el.children].forEach(c => c.classList.add('flow'));
+      else el.classList.add('flow');
+    });
 
+    // Contact: pick a need, get a short scripted answer and a WhatsApp link with the message filled in
+    const chat = document.getElementById('chat');
+    let chatRun = 0;
+    const addBubble = (side, text) => {
+      const b = document.createElement('div');
+      b.className = 'bubble ' + side;
+      b.textContent = text;
+      chat.append(b);
+      b.style.transformOrigin = side === 'in' ? 'left bottom' : 'right bottom';
+      anim(b, [{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 380, easing: BACK });
+      return b;
+    };
+    function addOptions(skip) {
+      const row = document.createElement('div');
+      row.className = 'chat-opts';
+      chatScript[lang].options.forEach((o, i) => {
+        if (i === skip) return;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = o.pick;
+        b.addEventListener('click', () => answer(i));
+        row.append(b);
+      });
+      chat.append(row);
+      return row;
+    }
+    function resetChat() {
+      chatRun++;
+      chat.replaceChildren();
+      addBubble('in', chatScript[lang].hello);
+      addOptions(-1);
+    }
+    function answer(i) {
+      const run = ++chatRun, o = chatScript[lang].options[i];
+      chat.replaceChildren();
+      addBubble('in', chatScript[lang].hello);
+      addBubble('out', o.say);
+      const typing = addBubble('in typing', '');
+      typing.innerHTML = '<i></i><i></i><i></i>';
+      setTimeout(() => {
+        if (run !== chatRun) return;
+        typing.remove();
+        const b = addBubble('in', o.reply + ' ');
+        const a = document.createElement('a');
+        a.href = 'https://wa.me/6281220694447?text=' + encodeURIComponent(o.message);
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = chatScript[lang].go;
+        b.append(document.createElement('br'), a);
+        addOptions(i);
+        a.focus({ preventScroll: true });
+      }, calm.matches ? 0 : 1100);
+    }
+    resetChat();
+
+    // Section positions change when a case opens, the language switches, or the window resizes
+    new ResizeObserver(() => { measureScene(); kickScene(); }).observe(document.querySelector('main'));
+    window.addEventListener('resize', () => { placeStage(); remeasureDesk(); kickScene(); });
+    onScroll();
   </script>
 </body>
 </html>
