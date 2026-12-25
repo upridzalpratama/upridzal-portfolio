@@ -121,7 +121,7 @@
     .logo-badge { width: 34px; height: 34px; border-radius: 10px; background: var(--pri); color: var(--pri-ink); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); display: grid; place-items: center; font-size: 1rem; transition: transform .25s var(--ease); }
     .logo:hover .logo-badge { transform: rotate(-8deg); }
     .nav-menu { display: flex; align-items: center; gap: 30px; list-style: none; }
-    .nav-menu a { text-decoration: none; font-size: 14.5px; font-weight: 600; color: var(--ink-2); transition: color .2s; }
+    .nav-menu a { white-space: nowrap; text-decoration: none; font-size: 14.5px; font-weight: 600; color: var(--ink-2); transition: color .2s; }
     .nav-menu a:hover, .nav-menu a.active { color: var(--pri); }
     .nav-tools { display: flex; align-items: center; gap: 8px; }
     .tool-btn { height: 38px; min-width: 38px; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; font: 800 12.5px var(--sans); letter-spacing: .04em; color: var(--ink); background: var(--paper); border: 2px solid var(--ink); border-radius: 100px; cursor: pointer; transition: transform .2s var(--ease), box-shadow .2s var(--ease), background-color .2s; }
@@ -157,8 +157,8 @@
     .phone { position: absolute; left: 50%; top: 50%; width: 248px; height: 506px; margin: -253px 0 0 -124px; padding: 9px; background: var(--paper); border: 3px solid var(--ink); border-radius: 38px; box-shadow: 10px 10px 0 var(--ink); pointer-events: auto; }
     .phone::before { content: ''; position: absolute; z-index: 2; left: 50%; top: 17px; width: 58px; height: 8px; margin-left: -29px; border-radius: 8px; background: var(--ink); }
     .glass { position: relative; height: 100%; overflow: hidden; overflow: clip; border-radius: 27px; border: 2.5px solid var(--ink); background: var(--bg); }
-    .feed { height: 600%; will-change: transform; }
-    .screen { height: calc(100% / 6); padding: 34px 14px 14px; display: flex; flex-direction: column; overflow: hidden; overflow: clip; position: relative; }
+    .feed { height: 700%; will-change: transform; }
+    .screen { height: calc(100% / 7); padding: 34px 14px 14px; display: flex; flex-direction: column; overflow: hidden; overflow: clip; position: relative; }
     .s-post { padding: 24px 0 0; } .s-post .ill { height: 100%; width: 100%; }
     .s-profile { background: var(--tint); align-items: center; text-align: center; gap: 12px; }
     .s-profile img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border: 2.5px solid var(--ink); border-radius: 18px; }
@@ -301,6 +301,16 @@
     .link .icon { width: 14px; height: 14px; }
     .link:hover { background: var(--acc); color: var(--dark); transform: translateY(-2px); }
 
+    /* ---------- Videos ---------- */
+    .clips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    /* Instagram's embed is a 54px header, then a 4:5 box with the 9:16 video centred in it. The frame shows only the video. */
+    .clip { position: relative; aspect-ratio: 9 / 16; overflow: hidden; border: 2.5px solid var(--ink); border-radius: 18px; background: var(--tint); }
+    .clip iframe { position: absolute; top: -56px; left: -22.5%; width: 145%; height: calc(100% + 174px); border: 0; }
+    .s-videos { background: var(--pri); color: var(--pri-ink); justify-content: flex-end; }
+    .s-videos svg { width: 130px; height: 130px; margin: auto; fill: var(--acc); }
+    .s-videos .num { font-size: 5rem; font-weight: 800; letter-spacing: -.05em; line-height: 1; }
+    .s-videos .what { font-size: 1.25rem; font-weight: 800; line-height: 1.2; }
+
     /* ---------- CTA ---------- */
     .cta { color: #FFFFFF; display: flex; flex-direction: column; }
     .cta .container { width: 100%; }
@@ -389,6 +399,7 @@
       .nav-menu { gap: 22px; }
     }
     @media (max-width: 999px) {
+      .nav-menu { gap: 17px; }
       .hero { overflow: hidden; }
       .hero-slot { margin-top: 44px; }
       .row.active h3 { translate: none; }
@@ -403,6 +414,8 @@
       section { padding: 84px 0; }
       .cta { padding-bottom: 0; }
       .hero { padding: 108px 0 30px; }
+      .clips { display: flex; gap: 12px; margin: 0 -20px; padding: 0 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 20px; scrollbar-width: none; }
+      .clip { flex: 0 0 68%; scroll-snap-align: start; }
       .hamburger { display: inline-flex; z-index: 101; }
       .nav-inner { gap: 10px; }
       .nav-menu { position: fixed; inset: 0 0 0 auto; width: 80%; max-width: 320px; height: 100vh; background: var(--bg-2); border-left: 2px solid var(--ink); flex-direction: column; align-items: flex-start; justify-content: center; gap: 26px; padding: 0 34px; transform: translateX(100%); visibility: hidden; transition: transform .35s var(--ease), visibility .35s; }
@@ -440,6 +453,7 @@
     <symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8.5 7L10 4.5h4L15.5 7"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
     <symbol id="i-mega" viewBox="0 0 24 24"><path d="M3 10.5v3a1 1 0 0 0 1 1h3l8 5v-15l-8 5H4a1 1 0 0 0-1 1z"/><path d="M18.5 9a4 4 0 0 1 0 6"/></symbol>
     <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 20h18M6.5 16v-4M11.5 16V8M16.5 16v-6"/></symbol>
+    <symbol id="i-tri" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/></symbol>
     <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
     <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3.5v2M12 3.5v2"/></symbol>
@@ -453,6 +467,7 @@
         <li><a href="#about" data-i18n="nav-about">About</a></li>
         <li><a href="#skills" data-i18n="nav-skills">Skills</a></li>
         <li><a href="#work" data-i18n="nav-work">Case Studies</a></li>
+        <li><a href="#videos" data-i18n="nav-videos">Videos</a></li>
         <li><a href="#services" data-i18n="nav-services">Services</a></li>
         <li><a href="#contact" data-i18n="nav-contact">Contact</a></li>
         <li class="nav-ind" aria-hidden="true"></li>
@@ -516,6 +531,7 @@
             <div class="screen s-profile" aria-hidden="true"><img src="assets/profile.jpg" alt="" width="400" height="400" loading="lazy" /><strong>Upridzal</strong><p data-i18n="about-role">Social Media Manager &amp; Content Creator</p><div class="mini-feed"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
             <div class="screen s-tools" aria-hidden="true"><span class="app"><b>Cv</b>Canva</span><span class="app"><b>Cc</b>CapCut</span><span class="app"><b>Cu</b>ClickUp</span><span class="app"><b>Tr</b>Trello</span><span class="app"><b>Cl</b>Claude</span><span class="app"><b>GP</b>ChatGPT</span><span class="app"><b>Ge</b>Gemini</span><span class="app"><b>Ad</b>Ads Manager</span><span class="app"><b>Tt</b>TikTok Ads</span></div>
             <div class="screen s-cases" aria-hidden="true"><div class="reel"></div></div>
+            <div class="screen s-videos" aria-hidden="true"><svg><use href="#i-tri"/></svg><span class="num">12</span><span class="what" data-i18n="vid-count">examples, end to end</span></div>
             <div class="screen s-services" aria-hidden="true"><div class="reel"></div></div>
             <div class="screen s-chat"><p class="chat-note" data-i18n="chat-note">Automatic replies. WhatsApp goes straight to me.</p><div class="chat-log" id="chat" role="log" aria-live="polite"></div></div>
           </div></div>
@@ -631,10 +647,45 @@
 
       <div class="cases">
 
-        <!-- 01 Personal Branding -->
+        <!-- 01 Nazri Baobed -->
         <details class="case reveal">
           <summary>
             <span class="case-num">01</span>
+            <div class="case-title">
+              <h3>Nazri Baobed</h3>
+              <div class="case-meta"><span class="case-tag">Short-form Video · Property</span><span data-i18n="dur-nb">3 months, 2026</span></div>
+            </div>
+            <div class="case-headline"><strong>315K+</strong><span data-i18n="hl-views-90">Views in 90 days</span></div>
+            <span class="case-toggle"><svg class="icon"><use href="#i-plus"/></svg></span>
+          </summary>
+          <div class="case-body">
+            <div class="case-grid">
+              <div class="case-block"><span class="label" data-i18n="l-obj">Objective</span><p data-i18n="nb-obj">Turn the footage a Singapore property agent sends me into short videos people want to watch.</p></div>
+              <div class="case-block"><span class="label" data-i18n="l-chal">Challenge</span><ul data-i18n="nb-chal"><li>Nazri is an introvert who only films what feels comfortable and doable.</li><li>The footage that comes in is random, with no fixed theme.</li></ul></div>
+              <div class="case-block"><span class="label" data-i18n="l-steps">Approach</span><ol data-i18n="nb-steps"><li>Worked only with the footage Nazri sent.</li><li>Looked for an angle that could carry each clip.</li><li>Edited the mixed material into finished short-form videos.</li></ol></div>
+              <div class="case-block"><span class="label" data-i18n="l-res">Result</span><ul data-i18n="nb-res"><li>315,944 views in 3 months (26 September to 24 December 2026).</li><li>Views up 117.1% compared with the previous period.</li></ul></div>
+            </div>
+            <div class="case-extra">
+              <div class="proofs">
+                <a class="proof" href="assets/proof/nazri-views.jpg" target="_blank" rel="noopener">
+                  <img src="assets/proof/nazri-views.jpg" alt="Analytics: 315,944 views from 26 September to 24 December, up 117.1%" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                  <div class="placeholder">Add proof</div>
+                  <div class="proof-metric">315K+<span data-i18n="hl-views-90">Views in 90 days</span></div>
+                </a>
+              </div>
+              <div class="links">
+                <a class="link" href="https://www.instagram.com/p/DewKSWXOeW1/" target="_blank" rel="noopener">Reel 1 <svg class="icon"><use href="#i-out"/></svg></a>
+                <a class="link" href="https://www.instagram.com/p/DgMvAuhzuFu/" target="_blank" rel="noopener">Reel 2 <svg class="icon"><use href="#i-out"/></svg></a>
+                <a class="link" href="https://www.instagram.com/p/DhARKgYA2Vk/" target="_blank" rel="noopener">Reel 3 <svg class="icon"><use href="#i-out"/></svg></a>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- 02 Personal Branding -->
+        <details class="case reveal">
+          <summary>
+            <span class="case-num">02</span>
             <div class="case-title">
               <h3>Personal Branding</h3>
               <div class="case-meta"><span class="case-tag">TikTok · Content Strategy</span><span data-i18n="dur-pb">May 2025 to Present</span></div>
@@ -670,10 +721,10 @@
           </div>
         </details>
 
-        <!-- 02 Research Synergy Foundation -->
+        <!-- 03 Research Synergy Foundation -->
         <details class="case reveal">
           <summary>
-            <span class="case-num">02</span>
+            <span class="case-num">03</span>
             <div class="case-title">
               <h3>Research Synergy Foundation</h3>
               <div class="case-meta"><span class="case-tag">Email · Marketing Management</span><span data-i18n="dur-rsf">January 2025 to Present</span></div>
@@ -709,10 +760,10 @@
           </div>
         </details>
 
-        <!-- 03 Teman Publikasi -->
+        <!-- 04 Teman Publikasi -->
         <details class="case reveal">
           <summary>
-            <span class="case-num">03</span>
+            <span class="case-num">04</span>
             <div class="case-title">
               <h3>Teman Publikasi</h3>
               <div class="case-meta"><span class="case-tag">Meta Ads · Social Media</span><span data-i18n="dur-tp">October 2025 to Present</span></div>
@@ -759,10 +810,10 @@
           </div>
         </details>
 
-        <!-- 04 Slamet Motor Bandung -->
+        <!-- 05 Slamet Motor Bandung -->
         <details class="case reveal">
           <summary>
-            <span class="case-num">04</span>
+            <span class="case-num">05</span>
             <div class="case-title">
               <h3>Slamet Motor Bandung</h3>
               <div class="case-meta"><span class="case-tag">Meta Ads · Lead Generation</span><span data-i18n="dur-sm">March 2025 to May 2025</span></div>
@@ -802,10 +853,10 @@
           </div>
         </details>
 
-        <!-- 05 Want to Sayang -->
+        <!-- 06 Want to Sayang -->
         <details class="case reveal">
           <summary>
-            <span class="case-num">05</span>
+            <span class="case-num">06</span>
             <div class="case-title">
               <h3>Want to Sayang</h3>
               <div class="case-meta"><span class="case-tag">Video Content Strategy</span><span data-i18n="dur-wts">2024</span></div>
@@ -845,10 +896,10 @@
           </div>
         </details>
 
-        <!-- 06 Y&Clar -->
+        <!-- 07 Y&Clar -->
         <details class="case reveal">
           <summary>
-            <span class="case-num">06</span>
+            <span class="case-num">07</span>
             <div class="case-title">
               <h3>Y&amp;Clar</h3>
               <div class="case-meta"><span class="case-tag">Short-form Video</span><span>2024</span></div>
@@ -873,10 +924,10 @@
           </div>
         </details>
 
-        <!-- 07 Startiq Digital -->
+        <!-- 08 Startiq Digital -->
         <details class="case reveal">
           <summary>
-            <span class="case-num">07</span>
+            <span class="case-num">08</span>
             <div class="case-title">
               <h3>Startiq Digital</h3>
               <div class="case-meta"><span class="case-tag">Video Ads · Meta</span><span>2025</span></div>
@@ -899,33 +950,36 @@
           </div>
         </details>
 
-        <!-- 08 Portfolio Website -->
-        <details class="case reveal">
-          <summary>
-            <span class="case-num">08</span>
-            <div class="case-title">
-              <h3>Portfolio Website</h3>
-              <div class="case-meta"><span class="case-tag">Vibe Coding</span><span data-i18n="this-site">This Site</span></div>
-            </div>
-            <div class="case-headline"><strong>0</strong><span data-i18n="hl-libs">JS libraries</span></div>
-            <span class="case-toggle"><svg class="icon"><use href="#i-plus"/></svg></span>
-          </summary>
-          <div class="case-body">
-            <div class="case-grid">
-              <div class="case-block"><span class="label" data-i18n="l-obj">Objective</span><p data-i18n="pw-obj">Present my work in one place that is fast, clear, and easy to share.</p></div>
-              <div class="case-block"><span class="label" data-i18n="l-chal">Challenge</span><ul data-i18n="pw-chal"><li>I am a marketer, not a developer.</li><li>The site had to stay light on any device.</li></ul></div>
-              <div class="case-block"><span class="label" data-i18n="l-steps">Approach</span><ol data-i18n="pw-steps"><li>Built with plain HTML, CSS, and JavaScript.</li><li>Used AI-assisted development (vibe coding) to iterate quickly.</li><li>Hand-built every animation without libraries, and let them sleep when idle, so the page stays light.</li></ol></div>
-              <div class="case-block"><span class="label" data-i18n="l-res">Result</span><ul data-i18n="pw-res"><li>The site you are reading, bilingual and fully responsive.</li></ul></div>
-            </div>
-          </div>
-        </details>
+      </div>
+    </div>
+  </section>
 
+  <!-- ============ VIDEOS ============ -->
+  <section id="videos" class="side-r">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2 class="section-title" data-i18n="vid-title">Videos I made end to end</h2>
+        <p class="section-desc" data-i18n="vid-desc">These are just a few examples. I've made many more end to end.</p>
+      </div>
+      <div class="clips reveal">
+        <div class="clip"><iframe src="https://www.instagram.com/p/DewKSWXOeW1/embed/" title="Video 1" loading="lazy" scrolling="no" allowfullscreen allow="autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
+        <div class="clip"><iframe src="https://www.instagram.com/p/DgMvAuhzuFu/embed/" title="Video 2" loading="lazy" scrolling="no" allowfullscreen allow="autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
+        <div class="clip"><iframe src="https://www.instagram.com/p/DhARKgYA2Vk/embed/" title="Video 3" loading="lazy" scrolling="no" allowfullscreen allow="autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
+        <div class="clip"><iframe src="https://www.instagram.com/p/DhIV5leTqsh/embed/" title="Video 4" loading="lazy" scrolling="no" allowfullscreen allow="autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
+        <div class="clip"><iframe src="https://www.instagram.com/p/DhFuhbJzBTx/embed/" title="Video 5" loading="lazy" scrolling="no" allowfullscreen allow="autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
+        <div class="clip"><iframe src="https://www.instagram.com/p/DhNl9DlzNZn/embed/" title="Video 6" loading="lazy" scrolling="no" allowfullscreen allow="autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
+        <div class="clip"><iframe src="https://www.instagram.com/p/DdBxdJsSY-J/embed/" title="Video 7" loading="lazy" scrolling="no" allowfullscreen allow="autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
+        <div class="clip"><iframe src="https://www.instagram.com/p/DbDlgo8yf0X/embed/" title="Video 8" loading="lazy" scrolling="no" allowfullscreen allow="autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
+        <div class="clip"><iframe src="https://www.instagram.com/p/DavAlTqyNqc/embed/" title="Video 9" loading="lazy" scrolling="no" allowfullscreen allow="autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
+        <div class="clip"><iframe src="https://www.instagram.com/p/DgrwdFiNqOB/embed/" title="Video 10" loading="lazy" scrolling="no" allowfullscreen allow="autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
+        <div class="clip"><iframe src="https://www.instagram.com/p/Deyxc3iB8Yo/embed/" title="Video 11" loading="lazy" scrolling="no" allowfullscreen allow="autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
+        <div class="clip"><iframe src="https://www.instagram.com/p/Db0KxFLBHWs/embed/" title="Video 12" loading="lazy" scrolling="no" allowfullscreen allow="autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
       </div>
     </div>
   </section>
 
   <!-- ============ SERVICES ============ -->
-  <section id="services" class="side-r">
+  <section id="services" class="side-l">
     <div class="container">
       <div class="section-head reveal">
         <h2 class="section-title" data-i18n="svc-title">Services</h2>
@@ -952,7 +1006,7 @@
   </section>
 
   <!-- ============ CTA ============ -->
-  <section class="cta side-l" id="contact">
+  <section class="cta side-r" id="contact">
     <div class="container cta-inner">
       <h2 class="cta-title"><span data-i18n="cta-h1">Got a project?</span><br><span class="mark" data-i18n="cta-h2">Let's talk.</span></h2>
       <p class="cta-desc" data-i18n="cta-desc">Open for freelance projects, collaborations, and quick consultations.</p>
@@ -980,7 +1034,7 @@
     // Backtick strings everywhere so apostrophes never break the script.
     const translations = {
       en: {
-        'nav-about': `About`, 'nav-skills': `Skills`, 'nav-work': `Case Studies`, 'nav-services': `Services`, 'nav-contact': `Contact`,
+        'nav-about': `About`, 'nav-skills': `Skills`, 'nav-work': `Case Studies`, 'nav-videos': `Videos`, 'nav-services': `Services`, 'nav-contact': `Contact`,
         'hero-label': `Social Media Manager`, 'hero-label2': `Content Creator`, 'hero-avail': `Available for projects`,
         'hero-h1a': `I manage`, 'hero-h1b': `social media`, 'hero-h1c': `end to end.`,
         'hero-sub': `Strategy, content, ads, and reporting, handled by one person.`,
@@ -994,9 +1048,10 @@
         'tag-skills': `Capabilities`, 'skills-title': `Skill Stack`, 'skills-desc': `What I bring to every project.`,
         'tag-works': `The Work`, 'works-title': `Case Studies`,
         'works-desc': `How I approached each project, from objective to result. Tap a project to read the full case.`,
+        'vid-title': `Videos I made end to end`, 'vid-desc': `These are just a few examples. I've made many more end to end.`, 'vid-count': `examples, end to end`,
         'l-obj': `Objective`, 'l-chal': `Challenge`, 'l-steps': `Approach`, 'l-res': `Result`,
-        'dur-pb': `May 2025 to Present`, 'dur-rsf': `January 2025 to Present`, 'dur-tp': `October 2025 to Present`, 'dur-sm': `March 2025 to May 2025`, 'dur-wts': `2024`, 'this-site': `This Site`,
-        'hl-views-60': `Views in 60 days`, 'hl-open': `Email open rate`, 'hl-roas': `Peak ROAS`, 'hl-roas2': `ROAS`, 'hl-peak': `Peak TikTok views`, 'hl-videos': `Videos, end to end`, 'hl-creative': `Video creative`, 'hl-libs': `JS libraries`,
+        'dur-pb': `May 2025 to Present`, 'dur-rsf': `January 2025 to Present`, 'dur-tp': `October 2025 to Present`, 'dur-sm': `March 2025 to May 2025`, 'dur-wts': `2024`,
+        'hl-views-60': `Views in 60 days`, 'hl-open': `Email open rate`, 'hl-roas': `Peak ROAS`, 'hl-roas2': `ROAS`, 'hl-peak': `Peak TikTok views`, 'hl-videos': `Videos, end to end`, 'hl-creative': `Video creative`,
 
         'pb-obj': `Build a personal brand on TikTok from scratch for an F&amp;B entrepreneur, so the owner's story drives awareness for the business.`,
         'pb-chal': `<li>A brand-new account with zero audience.</li><li>A crowded F&amp;B niche where most content looks the same.</li><li>A business owner, not a creator, who needed to show up on camera consistently.</li>`,
@@ -1033,10 +1088,12 @@
         'st-steps': `<li>Planned the ad concept and hook.</li><li>Produced the video creative.</li><li>Managed the creative in Meta campaigns.</li>`,
         'st-res': `<li>Video ad creative delivered and run on Meta.</li>`,
 
-        'pw-obj': `Present my work in one place that is fast, clear, and easy to share.`,
-        'pw-chal': `<li>I am a marketer, not a developer.</li><li>The site had to stay light on any device.</li>`,
-        'pw-steps': `<li>Built with plain HTML, CSS, and JavaScript.</li><li>Used AI-assisted development (vibe coding) to iterate quickly.</li><li>Hand-built every animation without libraries, and let them sleep when idle, so the page stays light.</li>`,
-        'pw-res': `<li>The site you are reading, bilingual and fully responsive.</li>`,
+        'dur-nb': `3 months, 2026`, 'hl-views-90': `Views in 90 days`,
+        'nb-obj': `Turn the footage a Singapore property agent sends me into short videos people want to watch.`,
+        'nb-chal': `<li>Nazri is an introvert who only films what feels comfortable and doable.</li><li>The footage that comes in is random, with no fixed theme.</li>`,
+        'nb-steps': `<li>Worked only with the footage Nazri sent.</li><li>Looked for an angle that could carry each clip.</li><li>Edited the mixed material into finished short-form videos.</li>`,
+        'nb-res': `<li>315,944 views in 3 months (26 September to 24 December 2026).</li><li>Views up 117.1% compared with the previous period.</li>`,
+
 
         'tag-services': `What I Offer`, 'svc-title': `Services`, 'svc-desc': `How I can help.`,
         'svc1-title': `Social Media Management`,
@@ -1052,7 +1109,7 @@
         'hero-hint': `Go ahead, drag or tap anything around the phone.`, 'chat-note': `Automatic replies. WhatsApp goes straight to me.`,
       },
       id: {
-        'nav-about': `Tentang`, 'nav-skills': `Keahlian`, 'nav-work': `Studi Kasus`, 'nav-services': `Layanan`, 'nav-contact': `Kontak`,
+        'nav-about': `Tentang`, 'nav-skills': `Keahlian`, 'nav-work': `Studi Kasus`, 'nav-videos': `Video`, 'nav-services': `Layanan`, 'nav-contact': `Kontak`,
         'hero-label': `Social Media Manager`, 'hero-label2': `Content Creator`, 'hero-avail': `Tersedia untuk project`,
         'hero-h1a': `Saya kelola`, 'hero-h1b': `social media`, 'hero-h1c': `secara end to end.`,
         'hero-sub': `Strategi, konten, iklan, sampai laporan, dikerjakan satu orang.`,
@@ -1066,9 +1123,10 @@
         'tag-skills': `Kapabilitas`, 'skills-title': `Skill Stack`, 'skills-desc': `Yang saya bawa ke setiap project.`,
         'tag-works': `Karya`, 'works-title': `Studi Kasus`,
         'works-desc': `Cara saya mengerjakan tiap project, dari objektif sampai hasil. Klik project untuk membaca studi kasus lengkapnya.`,
+        'vid-title': `Video yang saya buat end to end`, 'vid-desc': `Ini cuma beberapa contoh. Yang saya buat end to end lebih banyak dari ini.`, 'vid-count': `contoh, end to end`,
         'l-obj': `Objektif`, 'l-chal': `Tantangan`, 'l-steps': `Langkah`, 'l-res': `Hasil`,
-        'dur-pb': `Mei 2025 sampai Sekarang`, 'dur-rsf': `Januari 2025 sampai Sekarang`, 'dur-tp': `Oktober 2025 sampai Sekarang`, 'dur-sm': `Maret 2025 sampai Mei 2025`, 'dur-wts': `2024`, 'this-site': `Situs Ini`,
-        'hl-views-60': `Tayangan dalam 60 hari`, 'hl-open': `Open rate email`, 'hl-roas': `ROAS tertinggi`, 'hl-roas2': `ROAS`, 'hl-peak': `Tayangan TikTok tertinggi`, 'hl-videos': `Video, end to end`, 'hl-creative': `Kreatif video`, 'hl-libs': `Library JS`,
+        'dur-pb': `Mei 2025 sampai Sekarang`, 'dur-rsf': `Januari 2025 sampai Sekarang`, 'dur-tp': `Oktober 2025 sampai Sekarang`, 'dur-sm': `Maret 2025 sampai Mei 2025`, 'dur-wts': `2024`,
+        'hl-views-60': `Tayangan dalam 60 hari`, 'hl-open': `Open rate email`, 'hl-roas': `ROAS tertinggi`, 'hl-roas2': `ROAS`, 'hl-peak': `Tayangan TikTok tertinggi`, 'hl-videos': `Video, end to end`, 'hl-creative': `Kreatif video`,
 
         'pb-obj': `Membangun personal brand di TikTok dari nol untuk seorang entrepreneur F&amp;B, supaya cerita pemiliknya mendorong awareness untuk bisnisnya.`,
         'pb-chal': `<li>Akun benar-benar baru tanpa audiens.</li><li>Niche F&amp;B yang ramai, kontennya cenderung mirip satu sama lain.</li><li>Pemilik bisnis, bukan kreator, yang harus tampil di kamera secara konsisten.</li>`,
@@ -1105,10 +1163,12 @@
         'st-steps': `<li>Merencanakan konsep dan hook iklan.</li><li>Memproduksi kreatif videonya.</li><li>Mengelola kreatif tersebut di kampanye Meta.</li>`,
         'st-res': `<li>Kreatif video iklan selesai dan berjalan di Meta.</li>`,
 
-        'pw-obj': `Menampilkan karya saya di satu tempat yang cepat, jelas, dan mudah dibagikan.`,
-        'pw-chal': `<li>Saya marketer, bukan developer.</li><li>Situsnya harus tetap ringan di perangkat apa pun.</li>`,
-        'pw-steps': `<li>Dibangun dengan HTML, CSS, dan JavaScript murni.</li><li>Memakai AI-assisted development (vibe coding) agar iterasinya cepat.</li><li>Semua animasi dibuat tanpa library dan berhenti saat tidak dipakai, supaya halaman tetap ringan.</li>`,
-        'pw-res': `<li>Situs yang sedang kamu baca ini, dua bahasa dan sepenuhnya responsif.</li>`,
+        'dur-nb': `3 bulan, 2026`, 'hl-views-90': `Tayangan dalam 90 hari`,
+        'nb-obj': `Mengolah footage kiriman seorang agen properti di Singapura menjadi video pendek yang enak ditonton.`,
+        'nb-chal': `<li>Nazri seorang introvert, jadi hanya merekam apa yang nyaman dan bisa dilakukan.</li><li>Footage yang masuk acak, tanpa tema yang tetap.</li>`,
+        'nb-steps': `<li>Bekerja hanya dari footage yang dikirim Nazri.</li><li>Mencari angle yang bisa mengangkat setiap klip.</li><li>Mengedit materi yang beragam itu menjadi video pendek yang utuh.</li>`,
+        'nb-res': `<li>315.944 tayangan dalam 3 bulan (26 September sampai 24 Desember 2026).</li><li>Tayangan naik 117,1% dibanding periode sebelumnya.</li>`,
+
 
         'tag-services': `Yang Saya Tawarkan`, 'svc-title': `Layanan`, 'svc-desc': `Apa yang bisa saya bantu.`,
         'svc1-title': `Manajemen Social Media`,
@@ -1268,11 +1328,11 @@
     const chatScreen = phone.querySelector('.s-chat');
     const heroSlot = document.querySelector('.hero-slot');
     const endSlot = document.querySelector('.slot-end');
-    const scenes = ['hero', 'about', 'skills', 'work', 'services', 'contact'].map(id => document.getElementById(id));
+    const scenes = ['hero', 'about', 'skills', 'work', 'videos', 'services', 'contact'].map(id => document.getElementById(id));
     const ctaInner = document.querySelector('.cta-inner');
-    const beforeCta = scenes[4].querySelector('.container');
-    const SIDE = [1, -1, 1, -1, 1, -1], TILT = [5, -4, 4, -3, 4, 0];
-    const TONE = ['--bg', '--bg-2', '--tone', '--bg', '--bg-2', '--bg-2'];
+    const beforeCta = scenes[5].querySelector('.container');
+    const SIDE = [1, -1, 1, -1, 1, -1, 1], TILT = [5, -4, 4, -3, 4, -4, 0];
+    const TONE = ['--bg', '--bg-2', '--tone', '--bg', '--tone', '--bg-2', '--bg-2'];
     const clamp = v => Math.max(0, Math.min(1, v));
     const smooth = v => { v = clamp(v); return v * v * (3 - 2 * v); };
     const mix = (a, b, t) => a + (b - a) * t;
@@ -1336,7 +1396,7 @@
           countUp(caseReel.children[c].querySelector('.num'), 900);
         }
       }
-      if (pos > 3.4 && pos < 4.6) {
+      if (pos > 4.4 && pos < 5.6) {
         const s = nearest(serviceRows);
         if (s !== playing.s) {
           playing.s = s;
@@ -1362,28 +1422,28 @@
       let pos = 0;
       for (let i = 1; i < tops.length; i++) pos += smooth((vh * .88 - (tops[i] - y)) / (vh * .76));
       if (calm.matches) pos = Math.round(pos);
-      const i = Math.min(Math.floor(pos), 4), f = pos - i;
+      const i = Math.min(Math.floor(pos), 5), f = pos - i;
       document.body.style.backgroundColor = `color-mix(in srgb, var(${TONE[i]}) ${(100 - f * 100).toFixed(1)}%, var(${TONE[i + 1]}))`;
 
-      const last = clamp(pos - 4);
+      const last = clamp(pos - 5);
       let cx, cy;
       if (wide.matches) {
-        const dip = Math.sin(Math.PI * f), over = Math.max(0, y - tops[5]);
+        const dip = Math.sin(Math.PI * f), over = Math.max(0, y - tops[6]);
         cx = mix(phoneX[i], phoneX[i + 1], f);
         cy = vh / 2 + 22 - over;
         const turn = mix(TILT[i], TILT[i + 1], f) + dip * (SIDE[i] > 0 ? -11 : 11);
         phone.style.transform = `translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0) rotate(${turn.toFixed(2)}deg) scale(${(1 - dip * .24).toFixed(3)})`;
-        feed.style.transform = `translateY(${(-pos / 6 * 100).toFixed(3)}%)`;
+        feed.style.transform = `translateY(${(-pos / 7 * 100).toFixed(3)}%)`;
         phoneAt = { x: cx - vw / 2, y: cy - vh / 2 };
         absorb = smooth((y - vh * .04) / (vh * .5));
         stage.classList.toggle('front', last > .9);
         chatScreen.inert = last < .9;
       } else {
         // Move the phone to the contact slot only while neither slot is on screen
-        const atEnd = y + vh * 1.15 > tops[5];
+        const atEnd = y + vh * 1.15 > tops[6];
         if (atEnd !== (phone.parentNode === endSlot)) (atEnd ? endSlot : stage).prepend(phone);
         phone.style.transform = atEnd ? 'none' : 'rotate(3deg)';
-        feed.style.transform = `translateY(${atEnd ? -500 / 6 : 0}%)`;
+        feed.style.transform = `translateY(${atEnd ? -600 / 7 : 0}%)`;
         chatScreen.inert = !atEnd;
         const box = stage.getBoundingClientRect();
         absorb = smooth((vh * .42 - (box.top + box.height / 2)) / (vh * .4));
@@ -1715,6 +1775,18 @@
       }, calm.matches ? 0 : 1100);
     }
     resetChat();
+
+    // Videos: starting one, or scrolling away, stops the one that was playing (reloading is the only way to reach inside the embed)
+    let watching = null;
+    const stopVideo = () => { if (watching) { videoIO.unobserve(watching); watching.src = watching.src; watching = null; } };
+    const videoIO = new IntersectionObserver(es => { if (!es[es.length - 1].isIntersecting) stopVideo(); });
+    window.addEventListener('blur', () => setTimeout(() => {
+      const f = document.activeElement;
+      if (f === watching || !f.matches('.clip iframe')) return;
+      stopVideo();
+      watching = f;
+      videoIO.observe(f);
+    }));
 
     // Section positions change when a case opens, the language switches, or the window resizes
     new ResizeObserver(() => { measureScene(); kickScene(); }).observe(document.querySelector('main'));
